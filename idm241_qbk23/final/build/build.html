@@ -23,31 +23,30 @@
         <p class="eyebrow">[ Pinterest &middot; Save to a Board ]</p>
         <h2 class="title">Final <em>Build</em></h2>
 
-        <div class="stage">
-          <div class="card">
-            <img src="images/pin.jpg" alt="Two hikers standing on a rock above a forested mountain valley.">
-            <div class="overlay">
-              <button type="button" class="board-btn" aria-haspopup="true" aria-expanded="false">
-                <span class="board-name">Beach</span>
-                <span class="arrow" aria-hidden="true">&#9662;</span>
-              </button>
-              <button type="button" class="save-btn" aria-label="Save"><span class="save-label save-text" aria-hidden="true">Save</span></button>
+        <div class="feed">
+          <div class="stage" data-card="sunset">
+            <div class="card">
+              <img src="images/feed-sunset.jpg" width="720" height="960" alt="Orange sunset clouds reflected in rippling water, seen from a wooden dock.">
+              <div class="overlay">
+                <button type="button" class="board-btn" aria-haspopup="true" aria-expanded="false">
+                  <span class="board-name">Beach</span>
+                  <span class="arrow" aria-hidden="true">&#9662;</span>
+                </button>
+                <button type="button" class="save-btn" aria-label="Save"><span class="save-label save-text" aria-hidden="true">Save</span></button>
+              </div>
             </div>
-          </div>
-
-          <button type="button" class="pin" aria-label="Not saved" tabindex="-1">
-            <span class="pin-shadow" aria-hidden="true"></span>
-            <svg viewBox="0 0 34 56" width="34" height="56" focusable="false" aria-hidden="true">
+            <button type="button" class="pin" aria-label="Not saved" tabindex="-1">
+              <span class="pin-shadow" aria-hidden="true"></span>
+              <svg viewBox="0 0 34 56" width="34" height="56" focusable="false" aria-hidden="true">
               <path class="pin-needle" d="M16 33h2v18l-1 4-1-4z"/>
               <path class="pin-body" d="M9 2h16a3 3 0 0 1 0 6h-2v14c0 2 1 3 3 4l3 2c1.5 1 2 2 2 3.5v.5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-.5c0-1.5.5-2.5 2-3.5l3-2c2-1 3-2 3-4V8H9a3 3 0 0 1 0-6z"/>
             </svg>
-          </button>
-
-          <div class="picker" role="dialog" aria-label="Save to board">
-            <h3 class="picker-title">Save</h3>
-            <label class="field search-field"><input class="picker-search" type="search" placeholder=" " aria-label="Search boards"><span class="field-hint" aria-hidden="true">Search</span></label>
-            <div class="picker-list">
-              <p class="picker-label">Top choices</p>
+            </button>
+            <div class="picker" role="dialog" aria-label="Save to board">
+              <h3 class="picker-title">Save</h3>
+              <label class="field search-field"><input class="picker-search" type="search" placeholder=" " aria-label="Search boards"><span class="field-hint" aria-hidden="true">Search</span></label>
+              <div class="picker-list">
+                <p class="picker-label">Top choices</p>
               <div class="row" data-board="Beach">
                 <img src="images/board-beach.jpg" alt="">
                 <span class="row-name">Beach</span>
@@ -58,7 +57,7 @@
                 <span class="row-name">Clothes</span>
                 <button type="button" class="row-save" aria-label="Save to Clothes">Save</button>
               </div>
-              <p class="picker-label all-label">All boards</p>
+                <p class="picker-label all-label">All boards</p>
               <div class="row" data-board="Travel">
                 <img src="images/board-travel.jpg" alt="">
                 <span class="row-name">Travel</span>
@@ -74,15 +73,130 @@
                 <span class="row-name">Clothes</span>
                 <button type="button" class="row-save" aria-label="Save to Clothes">Save</button>
               </div>
-              <p class="no-results" aria-live="polite">No boards found</p>
+                <p class="no-results" aria-live="polite">No boards found</p>
+              </div>
+              <div class="picker-footer">
+                <div class="create" role="button" tabindex="0"><span aria-hidden="true">+</span> Create board</div>
+                <form class="create-form">
+                  <label class="field"><input class="create-input" type="text" placeholder=" " maxlength="30" aria-label="Board name"><span class="field-hint" aria-hidden="true">Board name</span></label>
+                  <button type="submit" class="create-btn" disabled>Create</button>
+                </form>
+              </div>
             </div>
-            <div class="picker-footer">
-              <div class="create" role="button" tabindex="0"><span aria-hidden="true">+</span> Create board</div>
-              <form class="create-form">
-                <label class="field"><input class="create-input" type="text" placeholder=" " maxlength="30" aria-label="Board name"><span class="field-hint" aria-hidden="true">Board name</span></label>
-                <button type="submit" class="create-btn" disabled>Create</button>
-              </form>
+          </div>
+          <div class="stage" data-card="rvs">
+            <div class="card">
+              <img src="images/feed-rvs.jpg" width="720" height="477" alt="Two white RVs parked on rocky ground in front of tall pine trees.">
+              <div class="overlay">
+                <button type="button" class="board-btn" aria-haspopup="true" aria-expanded="false">
+                  <span class="board-name">Beach</span>
+                  <span class="arrow" aria-hidden="true">&#9662;</span>
+                </button>
+                <button type="button" class="save-btn" aria-label="Save"><span class="save-label save-text" aria-hidden="true">Save</span></button>
+              </div>
             </div>
+            <button type="button" class="pin" aria-label="Not saved" tabindex="-1">
+              <span class="pin-shadow" aria-hidden="true"></span>
+              <svg viewBox="0 0 34 56" width="34" height="56" focusable="false" aria-hidden="true">
+              <path class="pin-needle" d="M16 33h2v18l-1 4-1-4z"/>
+              <path class="pin-body" d="M9 2h16a3 3 0 0 1 0 6h-2v14c0 2 1 3 3 4l3 2c1.5 1 2 2 2 3.5v.5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-.5c0-1.5.5-2.5 2-3.5l3-2c2-1 3-2 3-4V8H9a3 3 0 0 1 0-6z"/>
+            </svg>
+            </button>
+          </div>
+          <div class="stage" data-card="lake">
+            <div class="card">
+              <img src="images/feed-lake.jpg" width="720" height="960" alt="Misty lake with a rocky shore, pine forest and fog-covered mountains.">
+              <div class="overlay">
+                <button type="button" class="board-btn" aria-haspopup="true" aria-expanded="false">
+                  <span class="board-name">Beach</span>
+                  <span class="arrow" aria-hidden="true">&#9662;</span>
+                </button>
+                <button type="button" class="save-btn" aria-label="Save"><span class="save-label save-text" aria-hidden="true">Save</span></button>
+              </div>
+            </div>
+            <button type="button" class="pin" aria-label="Not saved" tabindex="-1">
+              <span class="pin-shadow" aria-hidden="true"></span>
+              <svg viewBox="0 0 34 56" width="34" height="56" focusable="false" aria-hidden="true">
+              <path class="pin-needle" d="M16 33h2v18l-1 4-1-4z"/>
+              <path class="pin-body" d="M9 2h16a3 3 0 0 1 0 6h-2v14c0 2 1 3 3 4l3 2c1.5 1 2 2 2 3.5v.5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-.5c0-1.5.5-2.5 2-3.5l3-2c2-1 3-2 3-4V8H9a3 3 0 0 1 0-6z"/>
+            </svg>
+            </button>
+          </div>
+          <div class="stage" data-card="hikers">
+            <div class="card">
+              <img src="images/feed-hikers.jpg" width="720" height="480" alt="Two hikers standing on a rock above a forested mountain valley.">
+              <div class="overlay">
+                <button type="button" class="board-btn" aria-haspopup="true" aria-expanded="false">
+                  <span class="board-name">Beach</span>
+                  <span class="arrow" aria-hidden="true">&#9662;</span>
+                </button>
+                <button type="button" class="save-btn" aria-label="Save"><span class="save-label save-text" aria-hidden="true">Save</span></button>
+              </div>
+            </div>
+            <button type="button" class="pin" aria-label="Not saved" tabindex="-1">
+              <span class="pin-shadow" aria-hidden="true"></span>
+              <svg viewBox="0 0 34 56" width="34" height="56" focusable="false" aria-hidden="true">
+              <path class="pin-needle" d="M16 33h2v18l-1 4-1-4z"/>
+              <path class="pin-body" d="M9 2h16a3 3 0 0 1 0 6h-2v14c0 2 1 3 3 4l3 2c1.5 1 2 2 2 3.5v.5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-.5c0-1.5.5-2.5 2-3.5l3-2c2-1 3-2 3-4V8H9a3 3 0 0 1 0-6z"/>
+            </svg>
+            </button>
+          </div>
+          <div class="stage" data-card="city">
+            <div class="card">
+              <img src="images/feed-city.jpg" width="720" height="960" alt="City street at sunset with the sun setting between tall office buildings." loading="lazy">
+              <div class="overlay">
+                <button type="button" class="board-btn" aria-haspopup="true" aria-expanded="false">
+                  <span class="board-name">Beach</span>
+                  <span class="arrow" aria-hidden="true">&#9662;</span>
+                </button>
+                <button type="button" class="save-btn" aria-label="Save"><span class="save-label save-text" aria-hidden="true">Save</span></button>
+              </div>
+            </div>
+            <button type="button" class="pin" aria-label="Not saved" tabindex="-1">
+              <span class="pin-shadow" aria-hidden="true"></span>
+              <svg viewBox="0 0 34 56" width="34" height="56" focusable="false" aria-hidden="true">
+              <path class="pin-needle" d="M16 33h2v18l-1 4-1-4z"/>
+              <path class="pin-body" d="M9 2h16a3 3 0 0 1 0 6h-2v14c0 2 1 3 3 4l3 2c1.5 1 2 2 2 3.5v.5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-.5c0-1.5.5-2.5 2-3.5l3-2c2-1 3-2 3-4V8H9a3 3 0 0 1 0-6z"/>
+            </svg>
+            </button>
+          </div>
+          <div class="stage" data-card="sculptures">
+            <div class="card">
+              <img src="images/feed-sculptures.jpg" width="720" height="540" alt="Two giant wire head sculptures reflected in a lily pond at a garden." loading="lazy">
+              <div class="overlay">
+                <button type="button" class="board-btn" aria-haspopup="true" aria-expanded="false">
+                  <span class="board-name">Beach</span>
+                  <span class="arrow" aria-hidden="true">&#9662;</span>
+                </button>
+                <button type="button" class="save-btn" aria-label="Save"><span class="save-label save-text" aria-hidden="true">Save</span></button>
+              </div>
+            </div>
+            <button type="button" class="pin" aria-label="Not saved" tabindex="-1">
+              <span class="pin-shadow" aria-hidden="true"></span>
+              <svg viewBox="0 0 34 56" width="34" height="56" focusable="false" aria-hidden="true">
+              <path class="pin-needle" d="M16 33h2v18l-1 4-1-4z"/>
+              <path class="pin-body" d="M9 2h16a3 3 0 0 1 0 6h-2v14c0 2 1 3 3 4l3 2c1.5 1 2 2 2 3.5v.5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-.5c0-1.5.5-2.5 2-3.5l3-2c2-1 3-2 3-4V8H9a3 3 0 0 1 0-6z"/>
+            </svg>
+            </button>
+          </div>
+          <div class="stage" data-card="cabin">
+            <div class="card">
+              <img src="images/feed-cabin.jpg" width="720" height="480" alt="Log cabin and small barn-style shed beside a mountain lake and pine forest." loading="lazy">
+              <div class="overlay">
+                <button type="button" class="board-btn" aria-haspopup="true" aria-expanded="false">
+                  <span class="board-name">Beach</span>
+                  <span class="arrow" aria-hidden="true">&#9662;</span>
+                </button>
+                <button type="button" class="save-btn" aria-label="Save"><span class="save-label save-text" aria-hidden="true">Save</span></button>
+              </div>
+            </div>
+            <button type="button" class="pin" aria-label="Not saved" tabindex="-1">
+              <span class="pin-shadow" aria-hidden="true"></span>
+              <svg viewBox="0 0 34 56" width="34" height="56" focusable="false" aria-hidden="true">
+              <path class="pin-needle" d="M16 33h2v18l-1 4-1-4z"/>
+              <path class="pin-body" d="M9 2h16a3 3 0 0 1 0 6h-2v14c0 2 1 3 3 4l3 2c1.5 1 2 2 2 3.5v.5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-.5c0-1.5.5-2.5 2-3.5l3-2c2-1 3-2 3-4V8H9a3 3 0 0 1 0-6z"/>
+            </svg>
+            </button>
           </div>
         </div>
 
@@ -95,7 +209,7 @@
           <span class="toast-bar" aria-hidden="true"></span>
         </div>
 
-        <p class="hint">Move the cursor onto the image card. Click the Board button to pick, search or create a board, or click Save. Click the pushpin, or "Undo" in the Saved message, to remove the save.</p>
+        <p class="hint">Move the cursor onto any image card. Click its Board button to pick, search or create a board, or click Save. Click the pushpin, or "Undo" in the Saved message, to remove the save.</p>
       </section>
 
       <section id="compare">
@@ -105,6 +219,7 @@
         <h3>What this Final Build improves</h3>
         <ul>
           <li><b>Timed transitions:</b> on Pinterest every visual change is instant (0 seconds). Here, only the cursor changes instantly; everything else fades, slides or grows over 0.1 to 0.2 seconds.</li>
+          <li><b>A full Home feed:</b> 7 image cards in a masonry grid, each with its own Board button, Save button and pushpin; one board picker window and one Saved message serve them all.</li>
           <li><b>Pushpin animation:</b> clicking Save shrinks the button into a red pushpin that springs into the image's top-right corner with a quick bounce (0.5 seconds). While saved, only the pushpin is there; clicking it fades it to gray and slides it off to the right (0.4 seconds), and the Save button grows back.</li>
           <li><b>Saved message with "Undo":</b> after a save, a message slides up with an "Undo" button and a 4-second timer bar that pauses while the cursor is on it.</li>
           <li><b>Search and "Create board":</b> typing filters the boards, and a new board can be named and saved to without leaving the image card.</li>
@@ -125,6 +240,8 @@
           <dd>Button in the top-left corner of the image card. Contains the board name and a down arrow.</dd>
           <dt>Save button</dt>
           <dd>Red button in the top-right corner of the image card. While the image card is saved, the pushpin takes its place.</dd>
+          <dt>Home feed</dt>
+          <dd>The grid of image cards at the top of this page, like the Pinterest Home feed.</dd>
           <dt>Pushpin</dt>
           <dd>Red pushpin that springs into the image card's top-right corner when it is saved. Clicking it removes the save: it fades to gray and slides off to the right.</dd>
           <dt>Board picker window</dt>
@@ -1246,6 +1363,16 @@
       <section id="loops">
         <h2>LOOPS &amp; MODES:</h2>
         <ul>
+          <li><b>Repeating Objects</b> (the Home feed)
+            <ul>
+              <li>The page is a Home feed of 7 image cards in a masonry grid: 4 columns on wide screens, 3 on medium screens and 2 on phones</li>
+              <li>Every image card has its own dark gradient layer, Board button, Save button and pushpin, and follows every rule on this page by itself</li>
+              <li>Each image card can be saved to a different board; the database keeps each one separately</li>
+              <li>There is one board picker window: it slides down under whichever Board button was clicked, and slides up from any other image card first</li>
+              <li>There is one Saved message: it is about the image card saved most recently, and its "Undo" removes that save</li>
+              <li>After a save, the Board button on every unsaved image card cross-fades to the board just used (the new default board)</li>
+            </ul>
+          </li>
           <li><b>Search Mode</b> (user types in the search bar)
             <ul>
               <li>Gray hint text "Search" fades out when the first letter is typed: opacity transitions from 100% to 0% over 0.15 seconds</li>

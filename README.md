@@ -47,7 +47,7 @@ Live: [idm241-qbk23.vercel.app/idm241_qbk23/final/](https://idm241-qbk23.vercel.
 
 ## Final Build: Save to a Board, with a Saved Message
 
-The working Final: the Beta Build plus a **pushpin animation** (the Save button shrinks into a pushpin that springs into the image's top-right corner; click the pushpin and it fades to gray and slides off to the right) and a **Saved message** that slides up after each save, with an "Undo" button and a 4-second timer bar that pauses on hover. Includes a link to pinterest.com for comparison.
+The working Final, laid out as a Pinterest-style Home feed of 7 image cards (each with its own Board button, Save button and pushpin): the Beta Build plus a **pushpin animation** (the Save button shrinks into a pushpin that springs into the image's top-right corner; click the pushpin and it fades to gray and slides off to the right) and a **Saved message** that slides up after each save, with an "Undo" button and a 4-second timer bar that pauses on hover. Includes a link to pinterest.com for comparison.
 
 Live: [idm241-qbk23.vercel.app/idm241_qbk23/final/build/build.html](https://idm241-qbk23.vercel.app/idm241_qbk23/final/build/build.html)
 
@@ -71,7 +71,7 @@ idm241_qbk23/
 │       ├── build.html    Working Beta Build page
 │       ├── style.css     Styles, hover/click states and timing
 │       ├── script.js     Picker, saving, undo, search, create board, localStorage
-│       └── images/       Image card photo and board thumbnails
+│       └── images/       Feed photos and board thumbnails
 └── final/
     ├── index.html        Final write-up with screenshots
     ├── style.css         Final page styles
@@ -80,7 +80,7 @@ idm241_qbk23/
         ├── build.html    Working Final Build page
         ├── style.css     Styles, hover/click states and timing
         ├── script.js     Picker, saving, Saved message timer, undo, localStorage
-        └── images/       Image card photo and board thumbnails
+        └── images/       Feed photos and board thumbnails
 ```
 
 ## View it

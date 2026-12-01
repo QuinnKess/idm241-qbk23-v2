@@ -1,13 +1,12 @@
-// Beta Build: Board button, board picker window (board rows + Create board) and Save button.
+// Final Build: a Home feed of image cards. Each card has a Board button, a Save button
+// and a pushpin. One board picker window (board rows + Create board) and one Saved
+// message are shared: the picker opens under whichever Board button was clicked.
 // Only the cursor changes instantly. CSS transitions every other change; this script
 // switches classes, and keeps the "database" in the browser's localStorage.
 
 const NORMAL = 150; // ms, matches --normal in style.css
+const TOAST_MS = 4000; // the Saved message stays for 4 seconds
 
-const stage = document.querySelector(".stage");
-const boardBtn = document.querySelector(".board-btn");
-const boardName = document.querySelector(".board-name");
-const saveBtn = document.querySelector(".save-btn");
 const picker = document.querySelector(".picker");
 const search = document.querySelector(".picker-search");
 const list = document.querySelector(".picker-list");
@@ -23,18 +22,32 @@ const toastThumb = document.querySelector(".toast-thumb");
 const toastBoard = document.querySelector(".toast-board");
 const toastUndo = document.querySelector(".toast-undo");
 const toastBar = document.querySelector(".toast-bar");
-const TOAST_MS = 4000; // the Saved message stays for 4 seconds
-const pin = document.querySelector(".pin");
+
+// One object per image card in the feed
+const cards = [...document.querySelectorAll(".stage")].map((el) => ({
+  el,
+  id: el.dataset.card,
+  boardBtn: el.querySelector(".board-btn"),
+  boardName: el.querySelector(".board-name"),
+  saveBtn: el.querySelector(".save-btn"),
+  pin: el.querySelector(".pin"),
+  wasSaved: null,
+}));
 
 // ===== "Database" (localStorage) =====
-const KEY = "idm241-beta-build";
-const DEFAULT_STATE = { savedTo: null, lastBoard: "Beach", newBoards: [] };
+const KEY = "idm241-final-feed";
+const DEFAULT_STATE = { lastBoard: "Beach", newBoards: [], saved: {} };
 
 function loadState() {
   try {
-    return Object.assign({}, DEFAULT_STATE, JSON.parse(localStorage.getItem(KEY)));
+    const stored = JSON.parse(localStorage.getItem(KEY)) || {};
+    return {
+      lastBoard: stored.lastBoard || DEFAULT_STATE.lastBoard,
+      newBoards: Array.isArray(stored.newBoards) ? stored.newBoards : [],
+      saved: stored.saved && typeof stored.saved === "object" ? stored.saved : {},
+    };
   } catch (error) {
-    return Object.assign({}, DEFAULT_STATE);
+    return JSON.parse(JSON.stringify(DEFAULT_STATE));
   }
 }
 
@@ -47,6 +60,10 @@ function saveState() {
 }
 
 let state = loadState();
+
+function savedTo(card) {
+  return state.saved[card.id] || null;
+}
 
 // ===== Board rows =====
 function allRows() {
@@ -84,7 +101,8 @@ function addBoardRow(name, grow) {
 }
 
 // ===== Board name: fade out, resize the button, fade the new name in =====
-function setBoardName(name, animate) {
+function setBoardName(card, name, animate) {
+  const { boardBtn, boardName } = card;
   if (boardName.textContent === name) return;
 
   if (!animate) {
@@ -106,68 +124,62 @@ function setBoardName(name, animate) {
   }, NORMAL);
 }
 
-// ===== Show the current state =====
-// ===== Pushpin: drops into the image on save, pops out on unsave =====
-// The Save button shrinks away (CSS, 0.1s) while the pushpin flies into the corner.
-function pinIn(animate) {
+// ===== Pushpin =====
+// The Save button shrinks away (CSS, 0.1s) while the pushpin springs into the corner.
+function pinIn(card, animate) {
+  const { pin } = card;
   pin.classList.remove("is-popping");
   pin.classList.add("is-in");
   if (!animate) return;
   pin.classList.remove("is-dropping");
   pin.getBoundingClientRect();                   // restart the animation
-  pin.classList.add("is-dropping");              // 0.55s lift, fly to corner, squash
+  pin.classList.add("is-dropping");              // 0.5s spring into the corner
 }
 
-// The pushpin pops out (0.35s) while the Save button grows back in (CSS, 0.15-0.35s).
-function pinOut(animate) {
+// The pushpin fades to gray and slides off (0.4s); the Save button grows back (CSS).
+function pinOut(card, animate) {
+  const { pin } = card;
   pin.classList.remove("is-in", "is-dropping");
   if (!animate) return;
   pin.getBoundingClientRect();
   pin.classList.add("is-popping");
 }
 
-pin.addEventListener("animationend", (event) => {
-  if (event.target !== pin) return;
-  pin.classList.remove("is-dropping", "is-popping");
-});
-
-// TRIGGER: Pushpin Click ON removes the save
-pin.addEventListener("click", (event) => {
-  event.stopPropagation();
-  closePicker();
-  if (state.savedTo !== null) unsave();
-});
-
-let wasSaved = null;
-
-function render(animate) {
-  const saved = state.savedTo !== null;
-  if (saved !== wasSaved) {
-    saved ? pinIn(animate && wasSaved !== null) : pinOut(animate && wasSaved !== null);
-    wasSaved = saved;
+// ===== Show one card's current state =====
+function render(card, animate) {
+  const board = savedTo(card);
+  const saved = board !== null;
+  if (saved !== card.wasSaved) {
+    saved ? pinIn(card, animate && card.wasSaved !== null) : pinOut(card, animate && card.wasSaved !== null);
+    card.wasSaved = saved;
   }
-  stage.classList.toggle("is-saved", saved);     // Save button hides, arrow fades, underline
-  setBoardName(saved ? state.savedTo : state.lastBoard, animate);
-  saveBtn.setAttribute("aria-label", "Save");
-  saveBtn.tabIndex = saved ? -1 : 0;
-  pin.setAttribute("aria-label", saved ? "Remove save from " + state.savedTo : "Not saved");
-  pin.tabIndex = saved ? 0 : -1;
+  card.el.classList.toggle("is-saved", saved);   // Save button hides, arrow fades, underline
+  setBoardName(card, saved ? board : state.lastBoard, animate);
+  card.saveBtn.tabIndex = saved ? -1 : 0;
+  card.pin.setAttribute("aria-label", saved ? "Remove save from " + board : "Not saved");
+  card.pin.tabIndex = saved ? 0 : -1;
+}
+
+function renderAll(animate) {
+  cards.forEach((card) => render(card, animate));
 }
 
 // ===== Saving =====
-function saveTo(board) {
-  state.savedTo = board;                         // hidden: image card added to the board
+let toastCard = null;                            // the card the Saved message is about
+
+function saveTo(card, board) {
+  state.saved[card.id] = board;                  // hidden: image card added to the board
   state.lastBoard = board;                       // hidden: default board for the next save
   saveState();                                   // hidden: database updated
-  render(true);
-  showToast(board);
+  renderAll(true);                               // unsaved cards now show the new default board
+  showToast(card, board);
 }
 
-function unsave() {
-  state.savedTo = null;                          // hidden: image card removed from the board
+function unsave(card) {
+  delete state.saved[card.id];                   // hidden: image card removed from the board
   saveState();                                   // hidden: database updated
-  render(true);
-  hideToast();
+  render(card, true);
+  if (toastCard === card) hideToast();
 }
 
 // ===== Saved message =====
@@ -199,8 +211,9 @@ function countDown(ms) {
   if (!paused) hideTimer = setTimeout(hideToast, ms);
 }
 
-function showToast(board) {
+function showToast(card, board) {
   clearTimeout(refillTimer);
+  toastCard = card;
   if (!toast.classList.contains("is-shown")) {
     paused = toast.matches(":hover");
     setToastBoard(board);
@@ -225,6 +238,7 @@ function hideToast() {
   clearTimeout(hideTimer);
   clearTimeout(refillTimer);
   paused = false;
+  toastCard = null;
   toast.classList.remove("is-shown");            // slides down 16px, fades out (0.15s)
 }
 
@@ -245,32 +259,56 @@ function resumeToast() {
   if (toast.classList.contains("is-shown")) countDown(remaining);
 }
 
-// ===== Board picker window =====
+// ===== Board picker window (shared; moves to the card that opened it) =====
+let pickerCard = null;
+
 function isOpen() {
-  return stage.classList.contains("is-open");
+  return pickerCard !== null && pickerCard.el.classList.contains("is-open");
 }
 
-function openPicker() {
-  stage.classList.add("is-open");
-  boardBtn.setAttribute("aria-expanded", "true");
+// Keep the window on screen: align it to the card's left edge, or shift it left
+function placePicker(card) {
+  picker.style.left = "0px";
+  const cardBox = card.el.getBoundingClientRect();
+  const width = picker.offsetWidth;
+  const maxRight = document.documentElement.clientWidth - 16;
+  const overflow = cardBox.left + width - maxRight;
+  if (overflow > 0) picker.style.left = -Math.min(overflow, cardBox.left - 16) + "px";
+}
+
+function openPicker(card) {
+  if (pickerCard && pickerCard !== card) {
+    closePicker();
+    resetPicker(true);
+  }
+  if (picker.parentElement !== card.el) {
+    picker.classList.add("no-anim");
+    card.el.appendChild(picker);
+    picker.getBoundingClientRect();
+    picker.classList.remove("no-anim");
+  }
+  pickerCard = card;
+  placePicker(card);
+  card.el.classList.add("is-open");
+  card.boardBtn.setAttribute("aria-expanded", "true");
   setTimeout(() => search.focus({ preventScroll: true }), 50);
 }
 
 function closePicker() {
   if (!isOpen()) return;
-  stage.classList.remove("is-open");
-  boardBtn.setAttribute("aria-expanded", "false");
+  pickerCard.el.classList.remove("is-open");
+  pickerCard.boardBtn.setAttribute("aria-expanded", "false");
   if (picker.contains(document.activeElement)) document.activeElement.blur();
   // Once it has finished sliding up (out of view), reset it for next time
-  setTimeout(resetPicker, NORMAL + 30);
+  setTimeout(() => resetPicker(false), NORMAL + 30);
 }
 
-function resetPicker() {
-  if (isOpen()) return;
+function resetPicker(force) {
+  if (!force && isOpen()) return;
   picker.classList.add("no-anim");
   search.value = "";
   filterRows("");
-  stage.classList.remove("is-creating");
+  cards.forEach((card) => card.el.classList.remove("is-creating"));
   createInput.value = "";
   updateCreateBtn();
   list.scrollTop = 0;
@@ -295,7 +333,8 @@ function filterRows(text) {
 
 // ===== Create board =====
 function openCreateForm() {
-  stage.classList.add("is-creating");          // row fades out, form fades in (0.1s)
+  if (!pickerCard) return;
+  pickerCard.el.classList.add("is-creating");    // row fades out, form fades in (0.1s)
   updateCreateBtn();
   setTimeout(() => createInput.focus({ preventScroll: true }), 50);
 }
@@ -306,7 +345,8 @@ function updateCreateBtn() {
 
 function createBoard() {
   const name = createInput.value.trim();
-  if (!name) return;
+  if (!name || !pickerCard) return;
+  const card = pickerCard;
   const existing = findBoard(name);
   const board = existing || name;
   if (!existing) {
@@ -314,26 +354,43 @@ function createBoard() {
     state.newBoards.push(board);                 // hidden: new board added to the database
   }
   closePicker();
-  saveTo(board);
+  saveTo(card, board);
 }
 
 // ===== Triggers =====
 function onRowClick(event) {
   event.stopPropagation();
+  if (!pickerCard) return;
+  const card = pickerCard;
   closePicker();
-  saveTo(event.currentTarget.dataset.board);
+  saveTo(card, event.currentTarget.dataset.board);
 }
 
-// Board button: Click ON opens the picker, clicking it again closes it
-boardBtn.addEventListener("click", (event) => {
-  event.stopPropagation();
-  isOpen() ? closePicker() : openPicker();
-});
+cards.forEach((card) => {
+  // Board button: Click ON opens the picker under it, clicking it again closes it
+  card.boardBtn.addEventListener("click", (event) => {
+    event.stopPropagation();
+    isOpen() && pickerCard === card ? closePicker() : openPicker(card);
+  });
 
-// Save button: Click ON saves to the board shown (it is hidden while saved)
-saveBtn.addEventListener("click", () => {
-  closePicker();
-  state.savedTo === null ? saveTo(boardName.textContent) : unsave();
+  // Save button: Click ON saves to the board shown (it is hidden while saved)
+  card.saveBtn.addEventListener("click", (event) => {
+    event.stopPropagation();
+    closePicker();
+    savedTo(card) === null ? saveTo(card, card.boardName.textContent) : unsave(card);
+  });
+
+  // Pushpin: Click ON removes the save
+  card.pin.addEventListener("click", (event) => {
+    event.stopPropagation();
+    closePicker();
+    if (savedTo(card) !== null) unsave(card);
+  });
+
+  card.pin.addEventListener("animationend", (event) => {
+    if (event.target !== card.pin) return;
+    card.pin.classList.remove("is-dropping", "is-popping");
+  });
 });
 
 allRows().forEach((row) => row.addEventListener("click", onRowClick));
@@ -364,7 +421,7 @@ toast.addEventListener("focusin", pauseToast);
 toast.addEventListener("focusout", resumeToast);
 toastUndo.addEventListener("click", (event) => {
   event.stopPropagation();
-  unsave();
+  if (toastCard) unsave(toastCard);
 });
 picker.addEventListener("click", (event) => event.stopPropagation());
 
@@ -373,11 +430,16 @@ document.addEventListener("click", closePicker);
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape") closePicker();
 });
+window.addEventListener("resize", () => {
+  if (isOpen()) placePicker(pickerCard);
+});
 
 // ===== Page load: the page starts out showing what the database holds =====
-stage.classList.add("no-anim");
+cards.forEach((card) => card.el.classList.add("no-anim"));
 state.newBoards.forEach((board) => {
   if (!findBoard(board)) addBoardRow(board, false);
 });
-render(false);
-requestAnimationFrame(() => requestAnimationFrame(() => stage.classList.remove("no-anim")));
+renderAll(false);
+requestAnimationFrame(() => requestAnimationFrame(() => {
+  cards.forEach((card) => card.el.classList.remove("no-anim"));
+}));

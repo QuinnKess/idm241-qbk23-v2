@@ -161,13 +161,40 @@ dd {
    or --open (0.2s).
    ============================================================ */
 
-/* Holds the image card and the board picker window */
+/* ===== Home feed: a masonry grid of image cards ===== */
+.feed {
+  position: relative;
+  left: 50%;
+  width: min(1120px, calc(100vw - 32px));
+  translate: -50% 0;
+  column-count: 4;
+  column-gap: 16px;
+  text-align: left;
+}
+
+@media (max-width: 1000px) {
+  .feed { column-count: 3; }
+}
+
+@media (max-width: 640px) {
+  .feed { column-count: 2; column-gap: 10px; }
+}
+
+/* Holds one image card, its pushpin and (when open) the board picker window */
 .stage {
   position: relative;
+  display: inline-block;      /* keeps each card whole inside its column */
+  vertical-align: top;
   width: 100%;
-  max-width: 320px;
-  margin: 0 auto;
+  margin: 0 0 16px;
+  break-inside: avoid;
+  -webkit-column-break-inside: avoid;
   text-align: left;
+}
+
+/* The card with the open picker sits above its neighbors */
+.stage.is-open {
+  z-index: 10;
 }
 
 /* Keyboard outline: transparent until a key (Tab) moves focus here,
@@ -210,8 +237,7 @@ a:focus-visible {
 .card img {
   display: block;
   width: 100%;
-  height: 420px;
-  object-fit: cover;
+  height: auto;
 }
 
 /* Everything on top of the image: opacity 0% until hover */
@@ -1076,6 +1102,27 @@ a:focus-visible {
 }
 
 /* The unpinned pushpin slides off to the right; never let it widen the page */
-#demo {
+body {
   overflow-x: clip;
+}
+
+/* Narrow feed columns on phones: smaller Board and Save buttons so both fit */
+@media (max-width: 640px) {
+  .board-btn,
+  .save-btn {
+    top: 8px;
+    height: 38px;
+    font-size: 0.85rem;
+    border-radius: 12px;
+  }
+
+  .board-btn {
+    left: 8px;
+    padding: 0 0.6rem;
+  }
+
+  .save-btn {
+    right: 8px;
+    padding: 0 0.7rem;
+  }
 }
