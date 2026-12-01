@@ -108,30 +108,35 @@ function setBoardName(name, animate) {
 
 // ===== Show the current state =====
 // ===== Pushpin: drops into the image on save, pops out on unsave =====
+// The Save button shrinks away (CSS, 0.1s) while the pushpin flies into the corner.
 function pinIn(animate) {
   pin.classList.remove("is-popping");
   pin.classList.add("is-in");
   if (!animate) return;
   pin.classList.remove("is-dropping");
-  saveBtn.classList.remove("is-morphing");
-  pin.getBoundingClientRect();                   // restart the animations
-  pin.classList.add("is-dropping");              // 0.45s drop, squash, needle sinks
-  saveBtn.classList.add("is-morphing");          // 0.5s: shrink out, grow back as "Saved"
+  pin.getBoundingClientRect();                   // restart the animation
+  pin.classList.add("is-dropping");              // 0.55s lift, fly to corner, squash
 }
 
+// The pushpin pops out (0.35s) while the Save button grows back in (CSS, 0.15-0.35s).
 function pinOut(animate) {
   pin.classList.remove("is-in", "is-dropping");
-  saveBtn.classList.remove("is-morphing");
   if (!animate) return;
   pin.getBoundingClientRect();
-  pin.classList.add("is-popping");               // 0.35s pop up, rotate, fade out
+  pin.classList.add("is-popping");
 }
 
 pin.addEventListener("animationend", (event) => {
   if (event.target !== pin) return;
   pin.classList.remove("is-dropping", "is-popping");
 });
-saveBtn.addEventListener("animationend", () => saveBtn.classList.remove("is-morphing"));
+
+// TRIGGER: Pushpin Click ON removes the save
+pin.addEventListener("click", (event) => {
+  event.stopPropagation();
+  closePicker();
+  if (state.savedTo !== null) unsave();
+});
 
 let wasSaved = null;
 
@@ -141,10 +146,12 @@ function render(animate) {
     saved ? pinIn(animate && wasSaved !== null) : pinOut(animate && wasSaved !== null);
     wasSaved = saved;
   }
-  stage.classList.toggle("is-saved", saved);     // Save/Saved cross-fade, colors, arrow, underline
+  stage.classList.toggle("is-saved", saved);     // Save button hides, arrow fades, underline
   setBoardName(saved ? state.savedTo : state.lastBoard, animate);
-  saveBtn.setAttribute("aria-pressed", String(saved));
-  saveBtn.setAttribute("aria-label", saved ? "Saved" : "Save");
+  saveBtn.setAttribute("aria-label", "Save");
+  saveBtn.tabIndex = saved ? -1 : 0;
+  pin.setAttribute("aria-label", saved ? "Remove save from " + state.savedTo : "Not saved");
+  pin.tabIndex = saved ? 0 : -1;
 }
 
 // ===== Saving =====
@@ -323,7 +330,7 @@ boardBtn.addEventListener("click", (event) => {
   isOpen() ? closePicker() : openPicker();
 });
 
-// Save button: Click ON saves to the board shown; Click OFF (on "Saved") removes the save
+// Save button: Click ON saves to the board shown (it is hidden while saved)
 saveBtn.addEventListener("click", () => {
   closePicker();
   state.savedTo === null ? saveTo(boardName.textContent) : unsave();
