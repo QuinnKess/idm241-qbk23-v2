@@ -23,6 +23,66 @@ const toastBoard = document.querySelector(".toast-board");
 const toastUndo = document.querySelector(".toast-undo");
 const toastBar = document.querySelector(".toast-bar");
 
+// ===== Masonry Home feed =====
+// Cards are placed into real column containers (shortest column first), then each
+// column's photos are cropped slightly taller (object-fit: cover) so every column
+// ends at the same line. Columns: 4 on wide screens, 3 on medium, 2 on phones.
+const feed = document.querySelector(".feed");
+const feedCards = [...feed.querySelectorAll(".stage")];
+let feedColumns = 0;
+
+function columnCount() {
+  const w = window.innerWidth;
+  return w > 1000 ? 4 : w > 640 ? 3 : 2;
+}
+
+function layoutFeed() {
+  const n = columnCount();
+  if (n !== feedColumns) {
+    feedColumns = n;
+    const cols = Array.from({ length: n }, () => {
+      const col = document.createElement("div");
+      col.className = "feed-col";
+      return col;
+    });
+    const heights = new Array(n).fill(0);
+    feedCards.forEach((stage) => {
+      const i = heights.indexOf(Math.min(...heights));
+      cols[i].appendChild(stage);
+      heights[i] += parseFloat(stage.dataset.ratio) + 0.06;
+    });
+    feed.replaceChildren(...cols);
+    feed.classList.add("is-masonry");
+  }
+  // Flush bottoms: share each column's leftover height among its photos
+  const cols = [...feed.querySelectorAll(".feed-col")];
+  const width = cols[0].clientWidth;
+  const gap = parseFloat(getComputedStyle(cols[0]).rowGap) || 0;
+  const base = cols.map((col) => {
+    const stages = [...col.children];
+    return stages.reduce((sum, st) => sum + parseFloat(st.dataset.ratio) * width, 0) + gap * Math.max(0, stages.length - 1);
+  });
+  const target = Math.max(...base);
+  cols.forEach((col, i) => {
+    const stages = [...col.children];
+    const extra = stages.length ? (target - base[i]) / stages.length : 0;
+    stages.forEach((st) => {
+      st.querySelector(".card img").style.height = Math.round(parseFloat(st.dataset.ratio) * width + extra) + "px";
+    });
+  });
+}
+
+layoutFeed();
+let layoutQueued = false;
+window.addEventListener("resize", () => {
+  if (layoutQueued) return;
+  layoutQueued = true;
+  requestAnimationFrame(() => {
+    layoutQueued = false;
+    layoutFeed();
+  });
+});
+
 // One object per image card in the feed
 const cards = [...document.querySelectorAll(".stage")].map((el) => ({
   el,
@@ -321,7 +381,9 @@ function filterRows(text) {
   const query = text.trim().toLowerCase();
   let shown = 0;
   allRows().forEach((row) => {
-    const match = row.dataset.board.toLowerCase().includes(query);
+    // While searching, the "Top choices" copies collapse so each board is listed once
+    const isTop = row.classList.contains("top-row");
+    const match = row.dataset.board.toLowerCase().includes(query) && !(isTop && query !== "");
     row.classList.toggle("is-collapsed", !match);
     if (match) shown++;
   });

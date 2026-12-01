@@ -24,9 +24,9 @@
         <h2 class="title">Final <em>Build</em></h2>
 
         <div class="feed">
-          <div class="stage" data-card="sunset">
+          <div class="stage" data-card="rvs" data-ratio="0.75">
             <div class="card">
-              <img src="images/feed-sunset.jpg" width="720" height="960" alt="Orange sunset clouds reflected in rippling water, seen from a wooden dock.">
+              <img src="images/feed-rvs.jpg" alt="Two white RVs parked on rocky ground in front of tall pine trees." style="aspect-ratio: 1 / 0.75; object-position: 50% 65%;">
               <div class="overlay">
                 <button type="button" class="board-btn" aria-haspopup="true" aria-expanded="false">
                   <span class="board-name">Beach</span>
@@ -47,12 +47,12 @@
               <label class="field search-field"><input class="picker-search" type="search" placeholder=" " aria-label="Search boards"><span class="field-hint" aria-hidden="true">Search</span></label>
               <div class="picker-list">
                 <p class="picker-label">Top choices</p>
-              <div class="row" data-board="Beach">
+              <div class="row top-row" data-board="Beach">
                 <img src="images/board-beach.jpg" alt="">
                 <span class="row-name">Beach</span>
                 <button type="button" class="row-save" aria-label="Save to Beach">Save</button>
               </div>
-              <div class="row" data-board="Clothes">
+              <div class="row top-row" data-board="Clothes">
                 <img src="images/board-clothes.jpg" alt="">
                 <span class="row-name">Clothes</span>
                 <button type="button" class="row-save" aria-label="Save to Clothes">Save</button>
@@ -84,9 +84,9 @@
               </div>
             </div>
           </div>
-          <div class="stage" data-card="rvs">
+          <div class="stage" data-card="hikers" data-ratio="0.75">
             <div class="card">
-              <img src="images/feed-rvs.jpg" width="720" height="477" alt="Two white RVs parked on rocky ground in front of tall pine trees.">
+              <img src="images/feed-hikers.jpg" alt="Two hikers standing on a rock above a forested mountain valley." style="aspect-ratio: 1 / 0.75; object-position: 50% 60%;">
               <div class="overlay">
                 <button type="button" class="board-btn" aria-haspopup="true" aria-expanded="false">
                   <span class="board-name">Beach</span>
@@ -103,9 +103,9 @@
             </svg>
             </button>
           </div>
-          <div class="stage" data-card="lake">
+          <div class="stage" data-card="sunset" data-ratio="1.333">
             <div class="card">
-              <img src="images/feed-lake.jpg" width="720" height="960" alt="Misty lake with a rocky shore, pine forest and fog-covered mountains.">
+              <img src="images/feed-sunset.jpg" alt="Orange sunset clouds reflected in rippling water, seen from a wooden dock." style="aspect-ratio: 1 / 1.333; object-position: 50% 50%;">
               <div class="overlay">
                 <button type="button" class="board-btn" aria-haspopup="true" aria-expanded="false">
                   <span class="board-name">Beach</span>
@@ -122,9 +122,9 @@
             </svg>
             </button>
           </div>
-          <div class="stage" data-card="hikers">
+          <div class="stage" data-card="city" data-ratio="1.5">
             <div class="card">
-              <img src="images/feed-hikers.jpg" width="720" height="480" alt="Two hikers standing on a rock above a forested mountain valley.">
+              <img src="images/feed-city.jpg" alt="City street at sunset with the sun setting between tall office buildings." style="aspect-ratio: 1 / 1.5; object-position: 48% 50%;">
               <div class="overlay">
                 <button type="button" class="board-btn" aria-haspopup="true" aria-expanded="false">
                   <span class="board-name">Beach</span>
@@ -141,9 +141,9 @@
             </svg>
             </button>
           </div>
-          <div class="stage" data-card="city">
+          <div class="stage" data-card="sculptures" data-ratio="0.75">
             <div class="card">
-              <img src="images/feed-city.jpg" width="720" height="960" alt="City street at sunset with the sun setting between tall office buildings." loading="lazy">
+              <img src="images/feed-sculptures.jpg" alt="Two giant wire head sculptures reflected in a lily pond at a garden." style="aspect-ratio: 1 / 0.75; object-position: 50% 50%;" loading="lazy">
               <div class="overlay">
                 <button type="button" class="board-btn" aria-haspopup="true" aria-expanded="false">
                   <span class="board-name">Beach</span>
@@ -160,9 +160,9 @@
             </svg>
             </button>
           </div>
-          <div class="stage" data-card="sculptures">
+          <div class="stage" data-card="lake" data-ratio="1.333">
             <div class="card">
-              <img src="images/feed-sculptures.jpg" width="720" height="540" alt="Two giant wire head sculptures reflected in a lily pond at a garden." loading="lazy">
+              <img src="images/feed-lake.jpg" alt="Misty lake with a rocky shore, pine forest and fog-covered mountains." style="aspect-ratio: 1 / 1.333; object-position: 50% 50%;" loading="lazy">
               <div class="overlay">
                 <button type="button" class="board-btn" aria-haspopup="true" aria-expanded="false">
                   <span class="board-name">Beach</span>
@@ -179,9 +179,9 @@
             </svg>
             </button>
           </div>
-          <div class="stage" data-card="cabin">
+          <div class="stage" data-card="cabin" data-ratio="0.75">
             <div class="card">
-              <img src="images/feed-cabin.jpg" width="720" height="480" alt="Log cabin and small barn-style shed beside a mountain lake and pine forest." loading="lazy">
+              <img src="images/feed-cabin.jpg" alt="Log cabin and small barn-style shed beside a mountain lake and pine forest." style="aspect-ratio: 1 / 0.75; object-position: 45% 70%;" loading="lazy">
               <div class="overlay">
                 <button type="button" class="board-btn" aria-haspopup="true" aria-expanded="false">
                   <span class="board-name">Beach</span>
@@ -1377,7 +1377,7 @@
             <ul>
               <li>Gray hint text "Search" fades out when the first letter is typed: opacity transitions from 100% to 0% over 0.15 seconds</li>
               <li>Board rows whose names do not contain the typed text fade out while their height shrinks to 0, over 0.15 seconds; the rows below slide up to close the space</li>
-              <li>"Top choices" and "All boards" labels fade out and shrink the same way</li>
+              <li>"Top choices" and "All boards" labels, and the "Top choices" board rows, fade out and shrink the same way, so each board is listed once</li>
               <li>If no board names match, the text "No boards found" fades in while its space grows open, over 0.15 seconds</li>
               <li>Deleting typed letters runs these transitions in reverse</li>
             </ul>
