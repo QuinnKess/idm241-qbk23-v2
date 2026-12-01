@@ -897,14 +897,14 @@ a:focus-visible {
 }
 
 /* ===== Pushpin (sits in the image card's top-right corner while it is saved) =====
-   Timeline on save (0.55 seconds in all):
-     0 - 0.1s     Save button shrinks to 50% and fades out; the pushpin fades in over it
-     0.1 - 0.3s   pushpin winds up toward the viewer: grows to 150%, moves 16px left and
-                  14px up, tilts to -20deg
-     0.3 - 0.42s  pushpin flies into the top-right corner: 24px right, 14px down, back to
-                  100%, tilts to 12deg
-     0.42 - 0.55s squashes on impact and springs back; needle sinks in; shadow fades in
-   On unsave the pushpin pops out (0.35s) and the Save button grows back in. */
+   Timeline on save (0.5 seconds in all, springy):
+     0 - 0.075s     Save button shrinks to 50% and fades out; the pushpin pops in over it
+                    at 120%
+     0.075 - 0.25s  pushpin springs 8px right into the corner, stretches, then squashes
+                    as it lands; the needle sinks in and a shadow fades in
+     0.25 - 0.5s    pushpin bounces back and forth in size (96%, 102%) and settles at 100%
+   On unsave (0.4s) the pushpin turns gray, lifts slightly, then slides 36px right
+   while fading out; the Save button grows back in. */
 .pin {
   position: absolute;
   top: 8px;
@@ -937,9 +937,6 @@ a:focus-visible {
 
 .pin-body {
   fill: var(--red);
-  stroke: #fff;
-  stroke-width: 1.6;
-  stroke-linejoin: round;
 }
 
 .pin-needle {
@@ -983,51 +980,63 @@ a:focus-visible {
 
 /* Flying in */
 .pin.is-dropping {
-  animation: pin-fly 0.55s cubic-bezier(0.3, 0, 0.2, 1) both;
+  animation: pin-fly 0.5s cubic-bezier(0.25, 0.8, 0.35, 1) both;
 }
 
 .pin.is-dropping .pin-needle {
-  animation: needle-sink 0.55s ease-out both;
+  animation: needle-sink 0.5s ease-out both;
 }
 
 .pin.is-dropping .pin-shadow {
-  animation: shadow-in 0.55s ease-out both;
+  animation: shadow-in 0.5s ease-out both;
 }
 
 /* Popping out */
 .pin.is-popping {
   visibility: visible;
-  animation: pin-pop 0.35s cubic-bezier(0.2, 0.6, 0.3, 1) both;
+  animation: pin-pop 0.4s cubic-bezier(0.5, 0, 0.75, 0.5) both;
+}
+
+.pin.is-popping .pin-body {
+  animation: pin-gray 0.1s ease-out both;
 }
 
 .pin.is-popping .pin-shadow {
   animation: shadow-out 0.1s ease-out both;
 }
 
-/* Starts centered on the Save button (8px left of its corner spot) */
+/* Starts centered on the Save button (8px left of its corner spot) and springs in */
 @keyframes pin-fly {
-  0%   { opacity: 0; transform: translate(-8px, 0)      scale(0.6) rotate(0deg); }
-  18%  { opacity: 1; transform: translate(-8px, 0)      scale(1)   rotate(0deg); }    /* 0.1s  */
-  55%  { opacity: 1; transform: translate(-24px, -14px) scale(1.5) rotate(-20deg); }  /* 0.3s  */
-  76%  { opacity: 1; transform: translate(0, 0)         scale(1)   rotate(12deg); }   /* 0.42s */
-  88%  { opacity: 1; transform: translate(0, 0) rotate(12deg) scale(1.1, 0.9); }      /* squash */
-  100% { opacity: 1; transform: translate(0, 0) rotate(12deg) scale(1); }             /* 0.55s */
+  0%   { opacity: 0; transform: translate(-8px, 4px)  rotate(0deg)  scale(0.5); }
+  15%  { opacity: 1; transform: translate(-6px, 2px)  rotate(4deg)  scale(1.2); }        /* 0.075s */
+  35%  { opacity: 1; transform: translate(1px, -1px)  rotate(16deg) scale(0.88, 1.08); } /* stretch */
+  50%  { opacity: 1; transform: translate(0, 0)       rotate(10deg) scale(1.12, 0.88); } /* squash, 0.25s */
+  65%  { opacity: 1; transform: translate(0, 0)       rotate(13deg) scale(0.96, 1.04); }
+  80%  { opacity: 1; transform: translate(0, 0)       rotate(11.5deg) scale(1.02, 0.98); }
+  100% { opacity: 1; transform: translate(0, 0)       rotate(12deg) scale(1); }          /* 0.5s */
 }
 
 @keyframes needle-sink {
-  0%, 70% { transform: scaleY(1); }
-  88%, 100% { transform: scaleY(0.45); }
+  0%, 35% { transform: scaleY(1); }
+  50%, 100% { transform: scaleY(0.45); }
 }
 
 @keyframes shadow-in {
-  0%, 74% { opacity: 0; }
-  90%, 100% { opacity: 0.5; }
+  0%, 40% { opacity: 0; }
+  55%, 100% { opacity: 0.5; }
 }
 
+/* Unpin: lifts out (0 - 0.1s), then slides 36px right while fading out (0.1 - 0.4s) */
 @keyframes pin-pop {
-  0%   { opacity: 1; transform: translate(0, 0)        rotate(12deg) scale(1); }
-  40%  { opacity: 1; transform: translate(-6px, -16px)  rotate(28deg) scale(1.15); }  /* 0.14s */
-  100% { opacity: 0; transform: translate(-10px, -28px) rotate(40deg) scale(0.85); }  /* 0.35s */
+  0%   { opacity: 1; transform: translate(0, 0)      rotate(12deg) scale(1); }
+  25%  { opacity: 1; transform: translate(-3px, -6px) rotate(4deg)  scale(1.05); }  /* 0.1s */
+  100% { opacity: 0; transform: translate(36px, -6px) rotate(30deg) scale(1); }     /* 0.4s */
+}
+
+/* Red to gray in the first 0.1s of unpinning */
+@keyframes pin-gray {
+  from { fill: #e60023; }
+  to   { fill: #9a9a9a; }
 }
 
 @keyframes shadow-out {
@@ -1064,4 +1073,9 @@ a:focus-visible {
 @keyframes fade-out-only {
   from { opacity: 1; }
   to   { opacity: 0; }
+}
+
+/* The unpinned pushpin slides off to the right; never let it widen the page */
+#demo {
+  overflow-x: clip;
 }
