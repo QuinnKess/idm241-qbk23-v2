@@ -80,6 +80,7 @@
                 <form class="create-form">
                   <label class="field"><input class="create-input" type="text" placeholder=" " maxlength="30" aria-label="Board name"><span class="field-hint" aria-hidden="true">Board name</span></label>
                   <button type="submit" class="create-btn" disabled>Create</button>
+                  <button type="button" class="create-cancel" aria-label="Cancel">&times;</button>
                 </form>
               </div>
             </div>
@@ -280,7 +281,7 @@
               <li>Hover ON</li>
               <li>Hover OFF</li>
               <li>Click ON</li>
-              <li>Click OFF (click the Board button again, click outside the board picker window, or press the Esc key)</li>
+              <li>Click OFF (click the Board button again, click outside the board picker window, or press the Esc key; Esc while typing a new board name cancels the form instead)</li>
             </ul>
           </li>
           <li><b>Board Row</b>
@@ -288,11 +289,16 @@
               <li>Hover ON</li>
               <li>Hover OFF</li>
               <li>Click ON (anywhere on the board row, including the Row Save button)</li>
+              <li>Typing in the search bar</li>
               <li>"Create board" Row Hover ON</li>
               <li>"Create board" Row Hover OFF</li>
               <li>"Create board" Row Click ON</li>
               <li>Typing a board name</li>
               <li>"Create" Button Click ON (or press Enter in the text field)</li>
+              <li>"Cancel" Button Hover ON</li>
+              <li>"Cancel" Button Hover OFF</li>
+              <li>"Cancel" Button Click ON (or press the Esc key while typing a board name)</li>
+              <li>Up / Down Arrow Keys (while the board picker window is open)</li>
             </ul>
           </li>
           <li><b>Save Button</b>
@@ -317,6 +323,7 @@
               <li>Another save while the Saved message is up</li>
               <li>Hover ON (cursor moves onto the Saved message)</li>
               <li>Hover OFF (cursor moves off the Saved message)</li>
+              <li>Timer Bar Reaches 0% (4 seconds after the last save, not counting time the cursor was on the Saved message)</li>
               <li>"Undo" Button Hover ON</li>
               <li>"Undo" Button Hover OFF</li>
               <li>"Undo" Button Click ON</li>
@@ -402,7 +409,7 @@
                   </li>
                 </ul>
               </li>
-              <li>Click OFF (click the Board button again, click outside the board picker window, or press the Esc key)
+              <li>Click OFF (click the Board button again, click outside the board picker window, or press the Esc key; Esc while typing a new board name cancels the form instead)
                 <ul>
                   <li>Board picker window slides back up and fades out
                     <ul>
@@ -503,6 +510,32 @@
                   </li>
                 </ul>
               </li>
+              <li>Typing in the search bar
+                <ul>
+                  <li>Gray hint text "Search" fades out when the first letter is typed
+                    <ul>
+                      <li>Opacity transitions from 100% to 0% over 0.15 seconds</li>
+                    </ul>
+                  </li>
+                  <li>Board rows whose names do not contain the typed text fade out and collapse
+                    <ul>
+                      <li>Opacity transitions from 100% to 0% while the height shrinks to 0, over 0.15 seconds</li>
+                      <li>The rows below slide up to close the space</li>
+                    </ul>
+                  </li>
+                  <li>"Top choices" and "All boards" labels and the "Top choices" board rows fade out and collapse the same way, so each board is listed once
+                    <ul>
+                      <li>Opacity transitions from 100% to 0% while the height shrinks to 0, over 0.15 seconds</li>
+                    </ul>
+                  </li>
+                  <li>If no board names match, the text "No boards found" fades in
+                    <ul>
+                      <li>Opacity transitions from 0% to 100% while its space grows open, over 0.15 seconds</li>
+                    </ul>
+                  </li>
+                  <li>Deleting typed letters runs these transitions in reverse (rows fade back in and grow back to full height over 0.15 seconds)</li>
+                </ul>
+              </li>
               <li>"Create board" Row Hover ON
                 <ul>
                   <li>Cursor changes from arrow to pointing finger</li>
@@ -520,7 +553,7 @@
                   <li>"Create board" row fades out while a form fades in, in the same spot
                     <ul>
                       <li>Both opacity transitions take 0.1 seconds</li>
-                      <li>Form contains a text field with the gray hint text "Board name", and a "Create" button</li>
+                      <li>Form contains a text field with the gray hint text "Board name", a "Create" button and a "Cancel" button (a gray square with an "x")</li>
                       <li>"Create" button is gray (#E9E9E9) with gray text, and clicking it does nothing</li>
                     </ul>
                   </li>
@@ -554,7 +587,7 @@
                       <li>Contains a gray square with the board's first letter, and the board name</li>
                     </ul>
                   </li>
-                  <li>If a board with that name already exists, no new row grows in; the image card is saved to the existing board</li>
+                  <li>If a board with that name already exists (capital letters do not matter, so "beach" matches "Beach"), no new row grows in and no duplicate board is made; the image card is saved to the existing board</li>
                   <li>Board picker window slides back up and fades out
                     <ul>
                       <li>Moves up 8px while its opacity transitions from 100% to 0% over 0.15 seconds</li>
@@ -604,6 +637,43 @@
                       <li>If it is already up: its board image and text cross-fade to the new board (out over 0.15 seconds, then in over 0.15 seconds) while the timer bar width transitions back to 100% over 0.15 seconds</li>
                     </ul>
                   </li>
+                </ul>
+              </li>
+              <li>"Cancel" Button Hover ON
+                <ul>
+                  <li>Cursor changes from arrow to pointing finger</li>
+                  <li>Background color transitions from light gray (#E9E9E9) to a darker gray (#D6D6D6) over 0.1 seconds</li>
+                </ul>
+              </li>
+              <li>"Cancel" Button Hover OFF
+                <ul>
+                  <li>Cursor changes from pointing finger back to arrow</li>
+                  <li>Background color transitions from darker gray back to light gray over 0.1 seconds</li>
+                </ul>
+              </li>
+              <li>"Cancel" Button Click ON (or press the Esc key while typing a board name)
+                <ul>
+                  <li>Form fades out while the "Create board" row fades back in, in the same spot
+                    <ul>
+                      <li>Both opacity transitions take 0.1 seconds</li>
+                    </ul>
+                  </li>
+                  <li>Text field is emptied, so the next time the form opens it is blank</li>
+                  <li>Board picker window stays open</li>
+                </ul>
+              </li>
+              <li>Up / Down Arrow Keys (while the board picker window is open)
+                <ul>
+                  <li>Down moves from the search bar to the first board row, then to each board row below it, then to the "Create board" row; Up moves back the same way</li>
+                  <li>The board row that is reached is highlighted the same as Hover ON
+                    <ul>
+                      <li>Board row background color transitions from white to light gray (#E5E5E0) over 0.1 seconds</li>
+                      <li>Row Save button fades in (opacity 0% to 100% over 0.1 seconds)</li>
+                      <li>A blue (#435EE5) outline fades in around the Row Save button over 0.15 seconds</li>
+                    </ul>
+                  </li>
+                  <li>If the board row is below the visible part of the list, the list scrolls just enough to bring it into view</li>
+                  <li>Enter or Space on a highlighted board row works the same as Board Row Click ON</li>
                 </ul>
               </li>
             </ul>
@@ -765,11 +835,7 @@
                     </ul>
                   </li>
                   <li>Timer bar width transitions from 100% to 0% over 4 seconds, at a steady speed</li>
-                  <li>When the timer bar reaches 0%, the Saved message slides back down
-                    <ul>
-                      <li>Moves down 16px while its opacity transitions from 100% to 0% over 0.15 seconds</li>
-                    </ul>
-                  </li>
+                  <li>See "Timer Bar Reaches 0%" below for how the Saved message leaves</li>
                 </ul>
               </li>
               <li>Another save while the Saved message is up
@@ -794,6 +860,16 @@
               <li>Hover OFF (cursor moves off the Saved message)
                 <ul>
                   <li>Timer bar width continues transitioning from where it stopped to 0%, over the time that was left of the 4 seconds</li>
+                </ul>
+              </li>
+              <li>Timer Bar Reaches 0% (4 seconds after the last save, not counting time the cursor was on the Saved message)
+                <ul>
+                  <li>Saved message slides back down and fades out
+                    <ul>
+                      <li>Moves down 16px while its opacity transitions from 100% to 0% over 0.15 seconds</li>
+                    </ul>
+                  </li>
+                  <li>The save is kept: the pushpin stays in the image card's top-right corner</li>
                 </ul>
               </li>
               <li>"Undo" Button Hover ON
@@ -842,6 +918,7 @@
                       <li>Underline color transitions from white to transparent over 0.15 seconds</li>
                     </ul>
                   </li>
+                  <li>The pushpin exit is the same as Pushpin Click ON; the Saved message slides down at the same time and does not cross-fade to a "Removed" message</li>
                 </ul>
               </li>
             </ul>
@@ -926,7 +1003,7 @@
                   </li>
                 </ul>
               </li>
-              <li>Click OFF (click the Board button again, click outside the board picker window, or press the Esc key)
+              <li>Click OFF (click the Board button again, click outside the board picker window, or press the Esc key; Esc while typing a new board name cancels the form instead)
                 <ul>
                   <li>Board picker window slides back up and fades out
                     <ul>
@@ -1024,6 +1101,32 @@
                   </li>
                 </ul>
               </li>
+              <li>Typing in the search bar
+                <ul>
+                  <li>Gray hint text "Search" fades out when the first letter is typed
+                    <ul>
+                      <li>Opacity transitions from 100% to 0% over 0.15 seconds</li>
+                    </ul>
+                  </li>
+                  <li>Board rows whose names do not contain the typed text fade out and collapse
+                    <ul>
+                      <li>Opacity transitions from 100% to 0% while the height shrinks to 0, over 0.15 seconds</li>
+                      <li>The rows below slide up to close the space</li>
+                    </ul>
+                  </li>
+                  <li>"Top choices" and "All boards" labels and the "Top choices" board rows fade out and collapse the same way, so each board is listed once
+                    <ul>
+                      <li>Opacity transitions from 100% to 0% while the height shrinks to 0, over 0.15 seconds</li>
+                    </ul>
+                  </li>
+                  <li>If no board names match, the text "No boards found" fades in
+                    <ul>
+                      <li>Opacity transitions from 0% to 100% while its space grows open, over 0.15 seconds</li>
+                    </ul>
+                  </li>
+                  <li>Deleting typed letters runs these transitions in reverse (rows fade back in and grow back to full height over 0.15 seconds)</li>
+                </ul>
+              </li>
               <li>"Create board" Row Hover ON
                 <ul>
                   <li>Cursor changes from arrow to pointing finger</li>
@@ -1041,7 +1144,7 @@
                   <li>"Create board" row fades out while a form fades in, in the same spot
                     <ul>
                       <li>Both opacity transitions take 0.1 seconds</li>
-                      <li>Form contains a text field with the gray hint text "Board name", and a "Create" button</li>
+                      <li>Form contains a text field with the gray hint text "Board name", a "Create" button and a "Cancel" button (a gray square with an "x")</li>
                       <li>"Create" button is gray (#E9E9E9) with gray text, and clicking it does nothing</li>
                     </ul>
                   </li>
@@ -1072,7 +1175,7 @@
                       <li>Contains a gray square with the board's first letter, and the board name</li>
                     </ul>
                   </li>
-                  <li>If a board with that name already exists, no new row grows in; the image card is saved to the existing board</li>
+                  <li>If a board with that name already exists (capital letters do not matter, so "beach" matches "Beach"), no new row grows in and no duplicate board is made; the image card is saved to the existing board</li>
                   <li>Board picker window slides back up and fades out
                     <ul>
                       <li>Moves up 8px while its opacity transitions from 100% to 0% over 0.15 seconds</li>
@@ -1122,6 +1225,43 @@
                       <li>If it is already up: its board image and text cross-fade to the new board (out over 0.15 seconds, then in over 0.15 seconds) while the timer bar width transitions back to 100% over 0.15 seconds</li>
                     </ul>
                   </li>
+                </ul>
+              </li>
+              <li>"Cancel" Button Hover ON
+                <ul>
+                  <li>Cursor changes from arrow to pointing finger</li>
+                  <li>Background color transitions from light gray (#E9E9E9) to a darker gray (#D6D6D6) over 0.1 seconds</li>
+                </ul>
+              </li>
+              <li>"Cancel" Button Hover OFF
+                <ul>
+                  <li>Cursor changes from pointing finger back to arrow</li>
+                  <li>Background color transitions from darker gray back to light gray over 0.1 seconds</li>
+                </ul>
+              </li>
+              <li>"Cancel" Button Click ON (or press the Esc key while typing a board name)
+                <ul>
+                  <li>Form fades out while the "Create board" row fades back in, in the same spot
+                    <ul>
+                      <li>Both opacity transitions take 0.1 seconds</li>
+                    </ul>
+                  </li>
+                  <li>Text field is emptied, so the next time the form opens it is blank</li>
+                  <li>Board picker window stays open</li>
+                </ul>
+              </li>
+              <li>Up / Down Arrow Keys (while the board picker window is open)
+                <ul>
+                  <li>Down moves from the search bar to the first board row, then to each board row below it, then to the "Create board" row; Up moves back the same way</li>
+                  <li>The board row that is reached is highlighted the same as Hover ON
+                    <ul>
+                      <li>Board row background color transitions from white to light gray (#E5E5E0) over 0.1 seconds</li>
+                      <li>Row Save button fades in (opacity 0% to 100% over 0.1 seconds)</li>
+                      <li>A blue (#435EE5) outline fades in around the Row Save button over 0.15 seconds</li>
+                    </ul>
+                  </li>
+                  <li>If the board row is below the visible part of the list, the list scrolls just enough to bring it into view</li>
+                  <li>Enter or Space on a highlighted board row works the same as Board Row Click ON</li>
                 </ul>
               </li>
             </ul>
@@ -1279,11 +1419,7 @@
                     </ul>
                   </li>
                   <li>Timer bar width transitions from 100% to 0% over 4 seconds, at a steady speed</li>
-                  <li>When the timer bar reaches 0%, the Saved message slides back down
-                    <ul>
-                      <li>Moves down 16px while its opacity transitions from 100% to 0% over 0.15 seconds</li>
-                    </ul>
-                  </li>
+                  <li>See "Timer Bar Reaches 0%" below for how the Saved message leaves</li>
                 </ul>
               </li>
               <li>Another save while the Saved message is up
@@ -1308,6 +1444,16 @@
               <li>Hover OFF (cursor moves off the Saved message)
                 <ul>
                   <li>Timer bar width continues transitioning from where it stopped to 0%, over the time that was left of the 4 seconds</li>
+                </ul>
+              </li>
+              <li>Timer Bar Reaches 0% (4 seconds after the last save, not counting time the cursor was on the Saved message)
+                <ul>
+                  <li>Saved message slides back down and fades out
+                    <ul>
+                      <li>Moves down 16px while its opacity transitions from 100% to 0% over 0.15 seconds</li>
+                    </ul>
+                  </li>
+                  <li>The save is kept: the pushpin stays in the image card's top-right corner</li>
                 </ul>
               </li>
               <li>"Undo" Button Hover ON
@@ -1354,6 +1500,7 @@
                       <li>Underline color transitions from white to transparent over 0.15 seconds</li>
                     </ul>
                   </li>
+                  <li>The pushpin exit is the same as Pushpin Click ON; the Saved message slides down at the same time and does not cross-fade to a "Removed" message</li>
                 </ul>
               </li>
             </ul>
@@ -1413,6 +1560,8 @@
               <li>A blue outline fades in around the selected button or link: outline color transitions from transparent to blue (#435EE5) over 0.15 seconds</li>
               <li>The image card's dark gradient layer, Board button and Save button fade in, the same as Image Card Hover ON</li>
               <li>Enter or Space works the same as Click ON</li>
+              <li>Inside the board picker window, the Up and Down arrow keys move between the search bar, the board rows and the "Create board" row (see Board Row rules)</li>
+              <li>Esc while typing a new board name cancels the form; Esc anywhere else closes the board picker window</li>
             </ul>
           </li>
           <li><b>Touch Mode</b> (phones and tablets, which have no hover)

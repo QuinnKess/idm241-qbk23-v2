@@ -16,6 +16,7 @@ const createRow = document.querySelector(".create");
 const createForm = document.querySelector(".create-form");
 const createInput = document.querySelector(".create-input");
 const createBtn = document.querySelector(".create-btn");
+const createCancel = document.querySelector(".create-cancel");
 const toast = document.querySelector(".toast");
 const toastContent = document.querySelector(".toast-content");
 const toastThumb = document.querySelector(".toast-thumb");
@@ -401,6 +402,15 @@ function openCreateForm() {
   setTimeout(() => createInput.focus({ preventScroll: true }), 50);
 }
 
+// Cancel: the form fades out while the "Create board" row fades back in (0.1s)
+function cancelCreateForm() {
+  if (!pickerCard) return;
+  pickerCard.el.classList.remove("is-creating");
+  createInput.value = "";
+  updateCreateBtn();
+  createRow.focus({ preventScroll: true });
+}
+
 function updateCreateBtn() {
   createBtn.disabled = createInput.value.trim() === "";
 }
@@ -487,10 +497,41 @@ toastUndo.addEventListener("click", (event) => {
 });
 picker.addEventListener("click", (event) => event.stopPropagation());
 
+createCancel.addEventListener("click", (event) => {
+  event.stopPropagation();
+  cancelCreateForm();
+});
+
+// KEYBOARD: Up / Down arrow keys move through the board list
+function focusableInPicker() {
+  const rows = allRows()
+    .filter((r) => !r.classList.contains("is-collapsed"))
+    .map((r) => r.querySelector(".row-save"));
+  return [search, ...rows, createRow];
+}
+
+picker.addEventListener("keydown", (event) => {
+  if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
+  if (pickerCard && pickerCard.el.classList.contains("is-creating")) return;
+  const items = focusableInPicker();
+  const i = items.indexOf(document.activeElement);
+  if (i === -1) return;
+  event.preventDefault();
+  const next = event.key === "ArrowDown" ? Math.min(i + 1, items.length - 1) : Math.max(i - 1, 0);
+  items[next].focus();
+  items[next].scrollIntoView({ block: "nearest" });
+});
+
 // Click OFF: click outside the board picker window, or press Esc
+// (Esc while naming a new board cancels the form instead)
 document.addEventListener("click", closePicker);
 document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape") closePicker();
+  if (event.key !== "Escape") return;
+  if (pickerCard && pickerCard.el.classList.contains("is-creating") && picker.contains(document.activeElement)) {
+    cancelCreateForm();
+    return;
+  }
+  closePicker();
 });
 window.addEventListener("resize", () => {
   if (isOpen()) placePicker(pickerCard);

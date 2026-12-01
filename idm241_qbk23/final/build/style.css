@@ -740,6 +740,39 @@ a:focus-visible {
     outline-color var(--normal) ease;
 }
 
+/* Cancel (x): light gray square that darkens on hover */
+.create-cancel {
+  align-self: stretch;
+  flex: none;
+  width: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: #e9e9e9;
+  color: #111;
+  font: 400 1.3rem/1 var(--sans);
+  cursor: pointer;
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  transition:
+    background-color var(--fast) ease,
+    outline-color var(--normal) ease;
+}
+
+.create-cancel:hover,
+.create-cancel:focus-visible {
+  background: #d6d6d6;
+}
+
+.create-cancel:focus-visible {
+  outline-color: var(--focus);
+}
+
+/* Board row reached with the arrow keys gets the same blue outline as Tab */
+.row-save:focus-visible {
+  outline-color: var(--focus);
+}
+
 /* Gray and inactive until a name is typed */
 .create-btn:disabled {
   background: #e9e9e9;
