@@ -24,10 +24,11 @@ const toastBoard = document.querySelector(".toast-board");
 const toastUndo = document.querySelector(".toast-undo");
 const toastBar = document.querySelector(".toast-bar");
 const TOAST_MS = 4000; // the Saved message stays for 4 seconds
+const pin = document.querySelector(".pin");
 
 // ===== "Database" (localStorage) =====
 const KEY = "idm241-beta-build";
-const DEFAULT_STATE = { savedTo: null, lastBoard: "Andys", newBoards: [] };
+const DEFAULT_STATE = { savedTo: null, lastBoard: "Beach", newBoards: [] };
 
 function loadState() {
   try {
@@ -106,8 +107,40 @@ function setBoardName(name, animate) {
 }
 
 // ===== Show the current state =====
+// ===== Pushpin: drops into the image on save, pops out on unsave =====
+function pinIn(animate) {
+  pin.classList.remove("is-popping");
+  pin.classList.add("is-in");
+  if (!animate) return;
+  pin.classList.remove("is-dropping");
+  saveBtn.classList.remove("is-morphing");
+  pin.getBoundingClientRect();                   // restart the animations
+  pin.classList.add("is-dropping");              // 0.45s drop, squash, needle sinks
+  saveBtn.classList.add("is-morphing");          // 0.5s: shrink out, grow back as "Saved"
+}
+
+function pinOut(animate) {
+  pin.classList.remove("is-in", "is-dropping");
+  saveBtn.classList.remove("is-morphing");
+  if (!animate) return;
+  pin.getBoundingClientRect();
+  pin.classList.add("is-popping");               // 0.35s pop up, rotate, fade out
+}
+
+pin.addEventListener("animationend", (event) => {
+  if (event.target !== pin) return;
+  pin.classList.remove("is-dropping", "is-popping");
+});
+saveBtn.addEventListener("animationend", () => saveBtn.classList.remove("is-morphing"));
+
+let wasSaved = null;
+
 function render(animate) {
   const saved = state.savedTo !== null;
+  if (saved !== wasSaved) {
+    saved ? pinIn(animate && wasSaved !== null) : pinOut(animate && wasSaved !== null);
+    wasSaved = saved;
+  }
   stage.classList.toggle("is-saved", saved);     // Save/Saved cross-fade, colors, arrow, underline
   setBoardName(saved ? state.savedTo : state.lastBoard, animate);
   saveBtn.setAttribute("aria-pressed", String(saved));

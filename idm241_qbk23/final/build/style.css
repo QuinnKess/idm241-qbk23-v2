@@ -887,3 +887,153 @@ a:focus-visible {
 #compare ul {
   margin-top: 0.5rem;
 }
+
+/* ===== Pushpin (sticks into the image card while it is saved) =====
+   Timeline on save (0.5 seconds in all):
+     0 - 0.1s   Save button shrinks to 50% and fades out; the pushpin fades in over it
+     0.1 - 0.3s pushpin drops 80px into the image while rotating from -15deg to 0deg
+     0.3 - 0.45s pushpin squashes on impact and springs back; needle sinks in
+     0.3 - 0.5s Save button grows back in, now black "Saved"
+   On unsave the pushpin pops out: up 34px, rotates to -30deg, fades out (0.35s). */
+.pin {
+  position: absolute;
+  top: 74px;
+  right: 35px;            /* lines its needle up under the Save button */
+  z-index: 2;
+  width: 34px;
+  height: 56px;
+  pointer-events: none;
+  opacity: 0;
+  transform-origin: 50% 100%;
+}
+
+.pin svg {
+  position: relative;
+  display: block;
+  overflow: visible;
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.35));
+}
+
+.pin-body {
+  fill: var(--red);
+  stroke: #fff;
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+
+.pin-needle {
+  fill: #e8e8e8;
+  stroke: rgba(0, 0, 0, 0.35);
+  stroke-width: 0.6;
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+  transform: scaleY(0.45);  /* resting: most of the needle is in the image */
+}
+
+/* Small shadow where the needle enters the image */
+.pin-shadow {
+  position: absolute;
+  left: 10px;
+  top: 41px;
+  width: 14px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.5);
+  filter: blur(1px);
+  opacity: 0.5;
+}
+
+/* Resting in the image (saved) */
+.pin.is-in {
+  opacity: 1;
+}
+
+/* Dropping in */
+.pin.is-dropping {
+  animation: pin-drop 0.45s cubic-bezier(0.3, 0, 0.2, 1) both;
+}
+
+.pin.is-dropping .pin-needle {
+  animation: needle-sink 0.45s ease-out both;
+}
+
+.pin.is-dropping .pin-shadow {
+  animation: shadow-in 0.45s ease-out both;
+}
+
+/* Popping out */
+.pin.is-popping {
+  animation: pin-pop 0.35s cubic-bezier(0.2, 0.6, 0.3, 1) both;
+}
+
+.pin.is-popping .pin-shadow {
+  animation: shadow-out 0.1s ease-out both;
+}
+
+/* Save button collapsing into the pushpin and growing back */
+.save-btn.is-morphing {
+  animation: btn-morph 0.5s ease both;
+}
+
+@keyframes btn-morph {
+  0%   { transform: scale(1);   opacity: 1; }
+  20%  { transform: scale(0.5); opacity: 0; }   /* 0.1s */
+  60%  { transform: scale(0.8); opacity: 0; }   /* 0.3s */
+  100% { transform: scale(1);   opacity: 1; }   /* 0.5s */
+}
+
+@keyframes pin-drop {
+  0%   { opacity: 0; transform: translateY(-80px) scale(1.3) rotate(0deg); }
+  22%  { opacity: 1; transform: translateY(-80px) scale(1)   rotate(-15deg); }  /* 0.1s */
+  66%  { opacity: 1; transform: translateY(3px)   scale(1)   rotate(0deg); }    /* 0.3s */
+  82%  { opacity: 1; transform: translateY(0)     scale(1.08, 0.9); }           /* squash */
+  100% { opacity: 1; transform: translateY(0)     scale(1); }                   /* 0.45s */
+}
+
+@keyframes needle-sink {
+  0%, 55% { transform: scaleY(1); }
+  75%, 100% { transform: scaleY(0.45); }
+}
+
+@keyframes shadow-in {
+  0%, 60% { opacity: 0; }
+  80%, 100% { opacity: 0.5; }
+}
+
+@keyframes pin-pop {
+  0%   { opacity: 1; transform: translateY(0)     rotate(0deg)   scale(1); }
+  40%  { opacity: 1; transform: translateY(-22px) rotate(-18deg) scale(1.1); }  /* 0.14s */
+  100% { opacity: 0; transform: translateY(-34px) rotate(-30deg) scale(0.85); } /* 0.35s */
+}
+
+@keyframes shadow-out {
+  from { opacity: 0.5; }
+  to   { opacity: 0; }
+}
+
+/* Reduced motion: the pushpin and button fade in place, no movement */
+@media (prefers-reduced-motion: reduce) {
+  .pin.is-dropping,
+  .pin.is-dropping .pin-needle,
+  .pin.is-dropping .pin-shadow,
+  .pin.is-popping,
+  .pin.is-popping .pin-shadow,
+  .save-btn.is-morphing {
+    animation-name: fade-only;
+    animation-duration: 0.2s;
+  }
+
+  .pin.is-popping {
+    animation-name: fade-out-only;
+  }
+}
+
+@keyframes fade-only {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes fade-out-only {
+  from { opacity: 1; }
+  to   { opacity: 0; }
+}

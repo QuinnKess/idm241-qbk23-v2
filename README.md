@@ -47,7 +47,7 @@ Live: [idm241-qbk23.vercel.app/idm241_qbk23/final/](https://idm241-qbk23.vercel.
 
 ## Final Build: Save to a Board, with a Saved Message
 
-The working Final: the Beta Build plus a **Saved message** that slides up after each save, with an "Undo" button and a 4-second timer bar that pauses on hover. Includes a link to pinterest.com for comparison.
+The working Final: the Beta Build plus a **pushpin animation** (the Save button shrinks into a pushpin that drops into the image; it pops out on unsave) and a **Saved message** that slides up after each save, with an "Undo" button and a 4-second timer bar that pauses on hover. Includes a link to pinterest.com for comparison.
 
 Live: [idm241-qbk23.vercel.app/idm241_qbk23/final/build/build.html](https://idm241-qbk23.vercel.app/idm241_qbk23/final/build/build.html)
 

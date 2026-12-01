@@ -28,10 +28,17 @@
             <img src="images/pin.jpg" alt="Two hikers standing on a rock above a forested mountain valley.">
             <div class="overlay">
               <button type="button" class="board-btn" aria-haspopup="true" aria-expanded="false">
-                <span class="board-name">Andys</span>
+                <span class="board-name">Beach</span>
                 <span class="arrow" aria-hidden="true">&#9662;</span>
               </button>
               <button type="button" class="save-btn" aria-pressed="false" aria-label="Save"><span class="save-label save-text" aria-hidden="true">Save</span><span class="save-label saved-text" aria-hidden="true">Saved</span></button>
+            </div>
+            <div class="pin" aria-hidden="true">
+              <span class="pin-shadow"></span>
+              <svg viewBox="0 0 34 56" width="34" height="56" focusable="false">
+                <path class="pin-needle" d="M16 33h2v18l-1 4-1-4z"/>
+                <path class="pin-body" d="M9 2h16a3 3 0 0 1 0 6h-2v14c0 2 1 3 3 4l3 2c1.5 1 2 2 2 3.5v.5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-.5c0-1.5.5-2.5 2-3.5l3-2c2-1 3-2 3-4V8H9a3 3 0 0 1 0-6z"/>
+              </svg>
             </div>
           </div>
 
@@ -40,31 +47,31 @@
             <label class="field search-field"><input class="picker-search" type="search" placeholder=" " aria-label="Search boards"><span class="field-hint" aria-hidden="true">Search</span></label>
             <div class="picker-list">
               <p class="picker-label">Top choices</p>
-              <div class="row" data-board="Andys">
-                <img src="images/board-andys.jpg" alt="">
-                <span class="row-name">Andys</span>
-                <button type="button" class="row-save" aria-label="Save to Andys">Save</button>
+              <div class="row" data-board="Beach">
+                <img src="images/board-beach.jpg" alt="">
+                <span class="row-name">Beach</span>
+                <button type="button" class="row-save" aria-label="Save to Beach">Save</button>
               </div>
-              <div class="row" data-board="Plugg">
-                <img src="images/board-plugg.jpg" alt="">
-                <span class="row-name">Plugg</span>
-                <button type="button" class="row-save" aria-label="Save to Plugg">Save</button>
+              <div class="row" data-board="Clothes">
+                <img src="images/board-clothes.jpg" alt="">
+                <span class="row-name">Clothes</span>
+                <button type="button" class="row-save" aria-label="Save to Clothes">Save</button>
               </div>
               <p class="picker-label all-label">All boards</p>
-              <div class="row" data-board="Amazing minecraft">
-                <img src="images/board-minecraft.jpg" alt="">
-                <span class="row-name">Amazing minecraft</span>
-                <button type="button" class="row-save" aria-label="Save to Amazing minecraft">Save</button>
+              <div class="row" data-board="Travel">
+                <img src="images/board-travel.jpg" alt="">
+                <span class="row-name">Travel</span>
+                <button type="button" class="row-save" aria-label="Save to Travel">Save</button>
               </div>
-              <div class="row" data-board="Andys">
-                <img src="images/board-andys.jpg" alt="">
-                <span class="row-name">Andys</span>
-                <button type="button" class="row-save" aria-label="Save to Andys">Save</button>
+              <div class="row" data-board="Beach">
+                <img src="images/board-beach.jpg" alt="">
+                <span class="row-name">Beach</span>
+                <button type="button" class="row-save" aria-label="Save to Beach">Save</button>
               </div>
-              <div class="row" data-board="Plugg">
-                <img src="images/board-plugg.jpg" alt="">
-                <span class="row-name">Plugg</span>
-                <button type="button" class="row-save" aria-label="Save to Plugg">Save</button>
+              <div class="row" data-board="Clothes">
+                <img src="images/board-clothes.jpg" alt="">
+                <span class="row-name">Clothes</span>
+                <button type="button" class="row-save" aria-label="Save to Clothes">Save</button>
               </div>
               <p class="no-results" aria-live="polite">No boards found</p>
             </div>
@@ -81,7 +88,7 @@
         <div class="toast" role="status" aria-live="polite">
           <div class="toast-content">
             <span class="toast-thumb" aria-hidden="true"></span>
-            <p class="toast-text">Saved to <b class="toast-board">Andys</b></p>
+            <p class="toast-text">Saved to <b class="toast-board">Beach</b></p>
           </div>
           <button type="button" class="toast-undo">Undo</button>
           <span class="toast-bar" aria-hidden="true"></span>
@@ -97,11 +104,13 @@
         <h3>What this Final Build improves</h3>
         <ul>
           <li><b>Timed transitions:</b> on Pinterest every visual change is instant (0 seconds). Here, only the cursor changes instantly; everything else fades, slides or grows over 0.1 to 0.2 seconds.</li>
+          <li><b>Pushpin animation:</b> clicking Save shrinks the button into a red pushpin that drops and sticks into the image (0.5 seconds); removing the save pops the pushpin out and fades it away (0.35 seconds).</li>
           <li><b>Saved message with "Undo":</b> after a save, a message slides up with an "Undo" button and a 4-second timer bar that pauses while the cursor is on it.</li>
           <li><b>Undo from the button:</b> clicking "Saved" removes the save.</li>
           <li><b>Search and "Create board":</b> typing filters the boards, and a new board can be named and saved to without leaving the image card.</li>
           <li><b>Kept after a reload:</b> saves and new boards are kept in the database (localStorage).</li>
         </ul>
+        <p><small>Board images: free photos from <a href="https://unsplash.com/photos/seashore-during-golden-hour-KMn4VEeEPR8" target="_blank" rel="noopener">Unsplash</a> (<a href="https://unsplash.com/photos/assorted-color-clothes-lot-hanging-on-wooden-wall-rack-ojZ4wJNUM5w" target="_blank" rel="noopener">clothes</a>, <a href="https://unsplash.com/photos/open-suitcase-with-travel-essentials-and-hat-TVllFyGaLEA" target="_blank" rel="noopener">travel</a>).</small></p>
       </section>
 
 
@@ -111,11 +120,13 @@
           <dt>Image card</dt>
           <dd>One image in the Pinterest Home feed. (Pinterest calls this a "pin.")</dd>
           <dt>Board</dt>
-          <dd>A named collection of saved image cards, like a folder. Example: "Andys."</dd>
+          <dd>A named collection of saved image cards, like a folder. Example: "Beach."</dd>
           <dt>Board button</dt>
           <dd>Button in the top-left corner of the image card. Contains the board name and a down arrow.</dd>
           <dt>Save button</dt>
           <dd>Red button in the top-right corner of the image card.</dd>
+          <dt>Pushpin</dt>
+          <dd>Red pushpin that drops into the image card when it is saved and pops out when the save is removed.</dd>
           <dt>Board picker window</dt>
           <dd>White window titled "Save" that slides down when the Board button is clicked. Lists the user's boards.</dd>
           <dt>Board row</dt>
@@ -131,7 +142,7 @@
           <dt>"Undo" button</dt>
           <dd>White button in the Saved message. Clicking it removes the save.</dd>
           <dt>Database</dt>
-          <dd>Where saves are kept. In my build it is the browser's localStorage, so a save is kept after a reload.</dd>
+          <dd>Where saves are kept. In this build it is the browser's localStorage, so a save is kept after a reload.</dd>
           <dt>Opacity</dt>
           <dd>How visible something is: 0% is invisible, 100% is fully visible.</dd>
           <dt>Transition</dt>
@@ -206,7 +217,7 @@
                   </li>
                   <li>Board button fades in at the top-left corner of the image card
                     <ul>
-                      <li>Contains a board name ("Andys" the first time) and a down arrow, in white text</li>
+                      <li>Contains a board name ("Beach" the first time) and a down arrow, in white text</li>
                       <li>Opacity transitions from 0% to 100% over 0.15 seconds</li>
                     </ul>
                   </li>
@@ -256,8 +267,8 @@
                     <ul>
                       <li>Title "Save"</li>
                       <li>Search bar with the gray hint text "Search"</li>
-                      <li>"Top choices" list: Andys, Plugg</li>
-                      <li>"All boards" list: any boards the user created, then Amazing minecraft, Andys, Plugg (scrolls up and down)</li>
+                      <li>"Top choices" list: Beach, Clothes</li>
+                      <li>"All boards" list: any boards the user created, then Travel, Beach, Clothes (scrolls up and down)</li>
                       <li>"Create board" row</li>
                     </ul>
                   </li>
@@ -330,12 +341,31 @@
                       <li>Then the Board button's width transitions to fit the new name while the new name fades in (opacity 0% to 100%), over 0.15 seconds</li>
                     </ul>
                   </li>
-                  <li>Save button background color transitions from RED (#E60023) to BLACK (#111111) over 0.15 seconds</li>
-                  <li>"Save" text fades out while "Saved" text fades in, in the same spot
+                  <li>Save button shrinks and fades out while a red pushpin fades in over it (0 to 0.1 seconds)
                     <ul>
-                      <li>Both opacity transitions take 0.15 seconds, so the button does not change size</li>
+                      <li>Save button scale transitions from 100% to 50% while its opacity transitions from 100% to 0%</li>
+                      <li>Pushpin scale transitions from 130% to 100% while its opacity transitions from 0% to 100%</li>
                     </ul>
                   </li>
+                  <li>Pushpin drops into the image card (0.1 to 0.3 seconds)
+                    <ul>
+                      <li>Moves down 80px while rotating from -15 degrees to 0 degrees</li>
+                    </ul>
+                  </li>
+                  <li>Pushpin sticks into the image card (0.3 to 0.45 seconds)
+                    <ul>
+                      <li>Squashes on impact (110% wide, 90% tall) and springs back to 100%</li>
+                      <li>Needle sinks into the image: its visible length transitions from 100% to 45%</li>
+                      <li>Small shadow fades in where the needle enters the image (opacity 0% to 50%)</li>
+                    </ul>
+                  </li>
+                  <li>Save button grows back in as BLACK (#111111) with "Saved" (0.3 to 0.5 seconds)
+                    <ul>
+                      <li>While it is invisible, its background color transitions from RED (#E60023) to BLACK and its text cross-fades from "Save" to "Saved" (0.15 seconds)</li>
+                      <li>Its scale transitions from 80% to 100% while its opacity transitions from 0% to 100%</li>
+                    </ul>
+                  </li>
+                  <li>Pushpin stays in the image card, just below the Save button, for as long as the image card is saved (even when the cursor moves off the image card)</li>
                   <li>Down arrow on the Board button fades out
                     <ul>
                       <li>Opacity transitions from 100% to 0% over 0.15 seconds</li>
@@ -346,7 +376,7 @@
                       <li>Underline color transitions from transparent to white over 0.15 seconds</li>
                     </ul>
                   </li>
-                  <li>If the image card was already saved, the Save button, down arrow and underline stay as they are and only the board name cross-fades</li>
+                  <li>If the image card was already saved, the pushpin, Save button, down arrow and underline stay as they are and only the board name cross-fades</li>
                   <li>Saved message slides up at the bottom of the browser window
                     <ul>
                       <li>If it is not already up: starts 16px below its final position at 0% opacity, then moves up 16px while its opacity transitions from 0% to 100% over 0.2 seconds</li>
@@ -418,12 +448,31 @@
                       <li>Then the Board button's width transitions to fit the new name while the new name fades in (opacity 0% to 100%), over 0.15 seconds</li>
                     </ul>
                   </li>
-                  <li>Save button background color transitions from RED (#E60023) to BLACK (#111111) over 0.15 seconds</li>
-                  <li>"Save" text fades out while "Saved" text fades in, in the same spot
+                  <li>Save button shrinks and fades out while a red pushpin fades in over it (0 to 0.1 seconds)
                     <ul>
-                      <li>Both opacity transitions take 0.15 seconds, so the button does not change size</li>
+                      <li>Save button scale transitions from 100% to 50% while its opacity transitions from 100% to 0%</li>
+                      <li>Pushpin scale transitions from 130% to 100% while its opacity transitions from 0% to 100%</li>
                     </ul>
                   </li>
+                  <li>Pushpin drops into the image card (0.1 to 0.3 seconds)
+                    <ul>
+                      <li>Moves down 80px while rotating from -15 degrees to 0 degrees</li>
+                    </ul>
+                  </li>
+                  <li>Pushpin sticks into the image card (0.3 to 0.45 seconds)
+                    <ul>
+                      <li>Squashes on impact (110% wide, 90% tall) and springs back to 100%</li>
+                      <li>Needle sinks into the image: its visible length transitions from 100% to 45%</li>
+                      <li>Small shadow fades in where the needle enters the image (opacity 0% to 50%)</li>
+                    </ul>
+                  </li>
+                  <li>Save button grows back in as BLACK (#111111) with "Saved" (0.3 to 0.5 seconds)
+                    <ul>
+                      <li>While it is invisible, its background color transitions from RED (#E60023) to BLACK and its text cross-fades from "Save" to "Saved" (0.15 seconds)</li>
+                      <li>Its scale transitions from 80% to 100% while its opacity transitions from 0% to 100%</li>
+                    </ul>
+                  </li>
+                  <li>Pushpin stays in the image card, just below the Save button, for as long as the image card is saved (even when the cursor moves off the image card)</li>
                   <li>Down arrow on the Board button fades out
                     <ul>
                       <li>Opacity transitions from 100% to 0% over 0.15 seconds</li>
@@ -434,7 +483,7 @@
                       <li>Underline color transitions from transparent to white over 0.15 seconds</li>
                     </ul>
                   </li>
-                  <li>If the image card was already saved, the Save button, down arrow and underline stay as they are and only the board name cross-fades</li>
+                  <li>If the image card was already saved, the pushpin, Save button, down arrow and underline stay as they are and only the board name cross-fades</li>
                   <li>Saved message slides up at the bottom of the browser window
                     <ul>
                       <li>If it is not already up: starts 16px below its final position at 0% opacity, then moves up 16px while its opacity transitions from 0% to 100% over 0.2 seconds</li>
@@ -489,12 +538,31 @@
                   <li>Image card is saved to the board on the Board button</li>
                   <li>Database updated (in this build, the browser's localStorage, so it is kept after the page is reloaded)</li>
                   <li>If the board picker window is open, it slides back up and fades out (moves up 8px while its opacity transitions from 100% to 0% over 0.15 seconds)</li>
-                  <li>Save button background color transitions from RED (#E60023) to BLACK (#111111) over 0.15 seconds</li>
-                  <li>"Save" text fades out while "Saved" text fades in, in the same spot
+                  <li>Save button shrinks and fades out while a red pushpin fades in over it (0 to 0.1 seconds)
                     <ul>
-                      <li>Both opacity transitions take 0.15 seconds, so the button does not change size</li>
+                      <li>Save button scale transitions from 100% to 50% while its opacity transitions from 100% to 0%</li>
+                      <li>Pushpin scale transitions from 130% to 100% while its opacity transitions from 0% to 100%</li>
                     </ul>
                   </li>
+                  <li>Pushpin drops into the image card (0.1 to 0.3 seconds)
+                    <ul>
+                      <li>Moves down 80px while rotating from -15 degrees to 0 degrees</li>
+                    </ul>
+                  </li>
+                  <li>Pushpin sticks into the image card (0.3 to 0.45 seconds)
+                    <ul>
+                      <li>Squashes on impact (110% wide, 90% tall) and springs back to 100%</li>
+                      <li>Needle sinks into the image: its visible length transitions from 100% to 45%</li>
+                      <li>Small shadow fades in where the needle enters the image (opacity 0% to 50%)</li>
+                    </ul>
+                  </li>
+                  <li>Save button grows back in as BLACK (#111111) with "Saved" (0.3 to 0.5 seconds)
+                    <ul>
+                      <li>While it is invisible, its background color transitions from RED (#E60023) to BLACK and its text cross-fades from "Save" to "Saved" (0.15 seconds)</li>
+                      <li>Its scale transitions from 80% to 100% while its opacity transitions from 0% to 100%</li>
+                    </ul>
+                  </li>
+                  <li>Pushpin stays in the image card, just below the Save button, for as long as the image card is saved (even when the cursor moves off the image card)</li>
                   <li>Down arrow on the Board button fades out
                     <ul>
                       <li>Opacity transitions from 100% to 0% over 0.15 seconds</li>
@@ -517,6 +585,13 @@
                 <ul>
                   <li>Image card is removed from the board</li>
                   <li>Database updated (in this build, the browser's localStorage, so it is kept after the page is reloaded)</li>
+                  <li>Pushpin pops out of the image card and fades away (0.35 seconds)
+                    <ul>
+                      <li>Moves up 22px while rotating to -18 degrees and growing to 110% (first 0.14 seconds)</li>
+                      <li>Then moves up 12px more while rotating to -30 degrees, shrinking to 85% and its opacity transitioning to 0%</li>
+                      <li>Shadow under the needle fades out: opacity transitions from 50% to 0% over 0.1 seconds</li>
+                    </ul>
+                  </li>
                   <li>Save button background color transitions from BLACK (#111111) to RED (#E60023) over 0.15 seconds</li>
                   <li>"Saved" text fades out while "Save" text fades in, in the same spot
                     <ul>
@@ -614,6 +689,13 @@
                       <li>Moves down 16px while its opacity transitions from 100% to 0% over 0.15 seconds</li>
                     </ul>
                   </li>
+                  <li>Pushpin pops out of the image card and fades away (0.35 seconds)
+                    <ul>
+                      <li>Moves up 22px while rotating to -18 degrees and growing to 110% (first 0.14 seconds)</li>
+                      <li>Then moves up 12px more while rotating to -30 degrees, shrinking to 85% and its opacity transitioning to 0%</li>
+                      <li>Shadow under the needle fades out: opacity transitions from 50% to 0% over 0.1 seconds</li>
+                    </ul>
+                  </li>
                   <li>Save button background color transitions from BLACK (#111111) to RED (#E60023) over 0.15 seconds</li>
                   <li>"Saved" text fades out while "Save" text fades in, in the same spot
                     <ul>
@@ -651,7 +733,7 @@
                   </li>
                   <li>Board button fades in at the top-left corner of the image card
                     <ul>
-                      <li>Contains a board name ("Andys" the first time) and a down arrow, in white text</li>
+                      <li>Contains a board name ("Beach" the first time) and a down arrow, in white text</li>
                       <li>Opacity transitions from 0% to 100% over 0.15 seconds</li>
                     </ul>
                   </li>
@@ -701,8 +783,8 @@
                     <ul>
                       <li>Title "Save"</li>
                       <li>Search bar with the gray hint text "Search"</li>
-                      <li>"Top choices" list: Andys, Plugg</li>
-                      <li>"All boards" list: any boards the user created, then Amazing minecraft, Andys, Plugg (scrolls up and down)</li>
+                      <li>"Top choices" list: Beach, Clothes</li>
+                      <li>"All boards" list: any boards the user created, then Travel, Beach, Clothes (scrolls up and down)</li>
                       <li>"Create board" row</li>
                     </ul>
                   </li>
@@ -772,12 +854,31 @@
                       <li>Then the Board button's width transitions to fit the new name while the new name fades in (opacity 0% to 100%), over 0.15 seconds</li>
                     </ul>
                   </li>
-                  <li>Save button background color transitions from RED (#E60023) to BLACK (#111111) over 0.15 seconds</li>
-                  <li>"Save" text fades out while "Saved" text fades in, in the same spot
+                  <li>Save button shrinks and fades out while a red pushpin fades in over it (0 to 0.1 seconds)
                     <ul>
-                      <li>Both opacity transitions take 0.15 seconds, so the button does not change size</li>
+                      <li>Save button scale transitions from 100% to 50% while its opacity transitions from 100% to 0%</li>
+                      <li>Pushpin scale transitions from 130% to 100% while its opacity transitions from 0% to 100%</li>
                     </ul>
                   </li>
+                  <li>Pushpin drops into the image card (0.1 to 0.3 seconds)
+                    <ul>
+                      <li>Moves down 80px while rotating from -15 degrees to 0 degrees</li>
+                    </ul>
+                  </li>
+                  <li>Pushpin sticks into the image card (0.3 to 0.45 seconds)
+                    <ul>
+                      <li>Squashes on impact (110% wide, 90% tall) and springs back to 100%</li>
+                      <li>Needle sinks into the image: its visible length transitions from 100% to 45%</li>
+                      <li>Small shadow fades in where the needle enters the image (opacity 0% to 50%)</li>
+                    </ul>
+                  </li>
+                  <li>Save button grows back in as BLACK (#111111) with "Saved" (0.3 to 0.5 seconds)
+                    <ul>
+                      <li>While it is invisible, its background color transitions from RED (#E60023) to BLACK and its text cross-fades from "Save" to "Saved" (0.15 seconds)</li>
+                      <li>Its scale transitions from 80% to 100% while its opacity transitions from 0% to 100%</li>
+                    </ul>
+                  </li>
+                  <li>Pushpin stays in the image card, just below the Save button, for as long as the image card is saved (even when the cursor moves off the image card)</li>
                   <li>Down arrow on the Board button fades out
                     <ul>
                       <li>Opacity transitions from 100% to 0% over 0.15 seconds</li>
@@ -788,7 +889,7 @@
                       <li>Underline color transitions from transparent to white over 0.15 seconds</li>
                     </ul>
                   </li>
-                  <li>If the image card was already saved, the Save button, down arrow and underline stay as they are and only the board name cross-fades</li>
+                  <li>If the image card was already saved, the pushpin, Save button, down arrow and underline stay as they are and only the board name cross-fades</li>
                   <li>Saved message slides up at the bottom of the browser window
                     <ul>
                       <li>If it is not already up: starts 16px below its final position at 0% opacity, then moves up 16px while its opacity transitions from 0% to 100% over 0.2 seconds</li>
@@ -857,12 +958,31 @@
                       <li>Then the Board button's width transitions to fit the new name while the new name fades in (opacity 0% to 100%), over 0.15 seconds</li>
                     </ul>
                   </li>
-                  <li>Save button background color transitions from RED (#E60023) to BLACK (#111111) over 0.15 seconds</li>
-                  <li>"Save" text fades out while "Saved" text fades in, in the same spot
+                  <li>Save button shrinks and fades out while a red pushpin fades in over it (0 to 0.1 seconds)
                     <ul>
-                      <li>Both opacity transitions take 0.15 seconds, so the button does not change size</li>
+                      <li>Save button scale transitions from 100% to 50% while its opacity transitions from 100% to 0%</li>
+                      <li>Pushpin scale transitions from 130% to 100% while its opacity transitions from 0% to 100%</li>
                     </ul>
                   </li>
+                  <li>Pushpin drops into the image card (0.1 to 0.3 seconds)
+                    <ul>
+                      <li>Moves down 80px while rotating from -15 degrees to 0 degrees</li>
+                    </ul>
+                  </li>
+                  <li>Pushpin sticks into the image card (0.3 to 0.45 seconds)
+                    <ul>
+                      <li>Squashes on impact (110% wide, 90% tall) and springs back to 100%</li>
+                      <li>Needle sinks into the image: its visible length transitions from 100% to 45%</li>
+                      <li>Small shadow fades in where the needle enters the image (opacity 0% to 50%)</li>
+                    </ul>
+                  </li>
+                  <li>Save button grows back in as BLACK (#111111) with "Saved" (0.3 to 0.5 seconds)
+                    <ul>
+                      <li>While it is invisible, its background color transitions from RED (#E60023) to BLACK and its text cross-fades from "Save" to "Saved" (0.15 seconds)</li>
+                      <li>Its scale transitions from 80% to 100% while its opacity transitions from 0% to 100%</li>
+                    </ul>
+                  </li>
+                  <li>Pushpin stays in the image card, just below the Save button, for as long as the image card is saved (even when the cursor moves off the image card)</li>
                   <li>Down arrow on the Board button fades out
                     <ul>
                       <li>Opacity transitions from 100% to 0% over 0.15 seconds</li>
@@ -873,7 +993,7 @@
                       <li>Underline color transitions from transparent to white over 0.15 seconds</li>
                     </ul>
                   </li>
-                  <li>If the image card was already saved, the Save button, down arrow and underline stay as they are and only the board name cross-fades</li>
+                  <li>If the image card was already saved, the pushpin, Save button, down arrow and underline stay as they are and only the board name cross-fades</li>
                   <li>Saved message slides up at the bottom of the browser window
                     <ul>
                       <li>If it is not already up: starts 16px below its final position at 0% opacity, then moves up 16px while its opacity transitions from 0% to 100% over 0.2 seconds</li>
@@ -926,12 +1046,31 @@
               <li>Click ON (button reads "Save")
                 <ul>
                   <li>If the board picker window is open, it slides back up and fades out (moves up 8px while its opacity transitions from 100% to 0% over 0.15 seconds)</li>
-                  <li>Save button background color transitions from RED (#E60023) to BLACK (#111111) over 0.15 seconds</li>
-                  <li>"Save" text fades out while "Saved" text fades in, in the same spot
+                  <li>Save button shrinks and fades out while a red pushpin fades in over it (0 to 0.1 seconds)
                     <ul>
-                      <li>Both opacity transitions take 0.15 seconds, so the button does not change size</li>
+                      <li>Save button scale transitions from 100% to 50% while its opacity transitions from 100% to 0%</li>
+                      <li>Pushpin scale transitions from 130% to 100% while its opacity transitions from 0% to 100%</li>
                     </ul>
                   </li>
+                  <li>Pushpin drops into the image card (0.1 to 0.3 seconds)
+                    <ul>
+                      <li>Moves down 80px while rotating from -15 degrees to 0 degrees</li>
+                    </ul>
+                  </li>
+                  <li>Pushpin sticks into the image card (0.3 to 0.45 seconds)
+                    <ul>
+                      <li>Squashes on impact (110% wide, 90% tall) and springs back to 100%</li>
+                      <li>Needle sinks into the image: its visible length transitions from 100% to 45%</li>
+                      <li>Small shadow fades in where the needle enters the image (opacity 0% to 50%)</li>
+                    </ul>
+                  </li>
+                  <li>Save button grows back in as BLACK (#111111) with "Saved" (0.3 to 0.5 seconds)
+                    <ul>
+                      <li>While it is invisible, its background color transitions from RED (#E60023) to BLACK and its text cross-fades from "Save" to "Saved" (0.15 seconds)</li>
+                      <li>Its scale transitions from 80% to 100% while its opacity transitions from 0% to 100%</li>
+                    </ul>
+                  </li>
+                  <li>Pushpin stays in the image card, just below the Save button, for as long as the image card is saved (even when the cursor moves off the image card)</li>
                   <li>Down arrow on the Board button fades out
                     <ul>
                       <li>Opacity transitions from 100% to 0% over 0.15 seconds</li>
@@ -952,6 +1091,13 @@
               </li>
               <li>Click OFF (button reads "Saved")
                 <ul>
+                  <li>Pushpin pops out of the image card and fades away (0.35 seconds)
+                    <ul>
+                      <li>Moves up 22px while rotating to -18 degrees and growing to 110% (first 0.14 seconds)</li>
+                      <li>Then moves up 12px more while rotating to -30 degrees, shrinking to 85% and its opacity transitioning to 0%</li>
+                      <li>Shadow under the needle fades out: opacity transitions from 50% to 0% over 0.1 seconds</li>
+                    </ul>
+                  </li>
                   <li>Save button background color transitions from BLACK (#111111) to RED (#E60023) over 0.15 seconds</li>
                   <li>"Saved" text fades out while "Save" text fades in, in the same spot
                     <ul>
@@ -1047,6 +1193,13 @@
                       <li>Moves down 16px while its opacity transitions from 100% to 0% over 0.15 seconds</li>
                     </ul>
                   </li>
+                  <li>Pushpin pops out of the image card and fades away (0.35 seconds)
+                    <ul>
+                      <li>Moves up 22px while rotating to -18 degrees and growing to 110% (first 0.14 seconds)</li>
+                      <li>Then moves up 12px more while rotating to -30 degrees, shrinking to 85% and its opacity transitioning to 0%</li>
+                      <li>Shadow under the needle fades out: opacity transitions from 50% to 0% over 0.1 seconds</li>
+                    </ul>
+                  </li>
                   <li>Save button background color transitions from BLACK (#111111) to RED (#E60023) over 0.15 seconds</li>
                   <li>"Saved" text fades out while "Save" text fades in, in the same spot
                     <ul>
@@ -1096,14 +1249,15 @@
           </li>
           <li><b>Saved Mode</b> (after a Board Row, "Create" or Save button Click ON)
             <ul>
-              <li>Save button stays BLACK with "Saved", and the board name stays underlined with no down arrow</li>
+              <li>Pushpin stays in the image card, Save button stays BLACK with "Saved", and the board name stays underlined with no down arrow</li>
+              <li>Moving the save to a different board keeps the pushpin where it is; it does not drop in again</li>
               <li>Board button still works: Click ON slides the board picker window down, and choosing a different board moves the save to that board</li>
               <li>Saved Mode ends only when the user clicks "Saved" (Save Button Click OFF)</li>
             </ul>
           </li>
           <li><b>Page Reload</b>
             <ul>
-              <li>The page loads already in the last state kept in the database (localStorage): "Save" or "Saved", the last board name, and any boards the user created</li>
+              <li>The page loads already in the last state kept in the database (localStorage): "Save" or "Saved" (with the pushpin already in the image card if it is saved), the last board name, and any boards the user created</li>
             </ul>
           </li>
           <li><b>Keyboard Mode</b> (user presses Tab to move between buttons)
@@ -1120,7 +1274,7 @@
           </li>
           <li><b>Reduced Motion Mode</b> (the user's device is set to reduce motion)
             <ul>
-              <li>Board picker window and Saved message fade in and out in place, without sliding</li>
+              <li>Board picker window, Saved message and pushpin fade in and out in place (0.2 seconds for the pushpin), without sliding, dropping, rotating or popping</li>
               <li>Every other transition keeps its timing</li>
             </ul>
           </li>
